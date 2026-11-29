@@ -231,6 +231,10 @@ const PRINTABLES=[
  {t:"Beginner Note Flash Cards",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:"#theory",d:"Violin, viola, cello and bass sets, with blank staves for student-made cards."},
  {t:"Rhythm Reading Exercises",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:RR.ex,d:"Count, clap and play: quarter notes, eighth notes and rests in 4/4."},
  {t:"Flash Rhythm Reading Slides",lit:1,type:"Slides",lvl:"Book 1",inst:"all",url:"#theory",d:"Project one rhythm at a time for whole-class reading."},
+ {t:"Terms Worksheets and Quizzes, Level 1",type:"Printable",lvl:"Book 1",inst:"all",terms:[["Part 1","level-1-part-1"],["Part 2","level-1-part-2"]],d:"A matching worksheet, a fill-in-the-blank worksheet and two 10-question quizzes for each part, all with answer keys."},
+ {t:"Terms Worksheets and Quizzes, Level 2",type:"Printable",lvl:"Book 2",inst:"all",terms:[["","level-2"]],d:"A matching worksheet, a fill-in-the-blank worksheet and two 10-question quizzes, all with answer keys. Includes a few review terms from Level 1."},
+ {t:"Terms Worksheets and Quizzes, Middle Level",type:"Printable",lvl:"Middle Level",inst:"all",terms:[["Part 1 (Level 3)","middle-level-part-1"],["Part 2 (Level 4)","middle-level-part-2"]],d:"A matching worksheet, a fill-in-the-blank worksheet and two 15-question quizzes for each part, all with answer keys. Each part includes a few review terms."},
+ {t:"Terms Worksheets and Quizzes, Upper Level",type:"Printable",lvl:"Upper Level",inst:"all",terms:[["Part 1 (Level 5)","upper-level-part-1"],["Part 2 (Level 6)","upper-level-part-2"]],d:"A matching worksheet, a fill-in-the-blank worksheet and two 15-question quizzes for each part, all with answer keys. Part 2 adds common German and French markings."},
  {t:"Instrument Parts Diagram",type:"Printable",lvl:"Book 1",inst:"all",url:F+"parts-and-care/instrument-parts-diagram.pdf",d:"Label the parts of the violin, viola, cello, bass and bow."},
  {t:"Caring for Your Instrument",type:"Printable",lvl:"Book 1",inst:"all",url:F+"parts-and-care/caring-for-your-instrument.pdf",d:"Care rules to review at home with parents, plus the steps for unpacking and packing the instrument."}
 ];
@@ -281,7 +285,13 @@ function allItems(){
   const v=[];BOOKS.forEach(b=>b.units.forEach(u=>u[2].forEach(x=>v.push({t:x[0],type:"Video",lvl:"Theory Book "+b.book,inst:"all",url:VURL(x[1]),d:`Music Theory Book ${b.book}, Unit ${u[0]}: ${u[1]}`}))));
   return [...v,...PRINTABLES,...liveSkills().map(s=>({t:"Teaching "+s.t.toLowerCase(),type:"Lesson guide",lvl:bookLbl(s.books),inst:"all",url:s.ready?"#"+s.id:SKILL_URL[s.id],d:s.d})),...TEACHING.map(v=>({t:v.t,type:"Video",lvl:bookLbl(v.books),inst:"all",url:"https://youtu.be/"+v.yt,d:"Teaching in Action: "+v.d})),...SAMPLES.map(r=>({t:r.t,type:"Rubric",lvl:SHORT[r.b],inst:"all",url:"#"+levelOf(r.b).id,d:r.d}))];
 }
+// Terms worksheets and quizzes: one card per book, a row of four files per part.
+const TFILES=[["Matching","worksheet-matching"],["Fill in the blank","worksheet-fill-in"],["Multiple-choice quiz","quiz-multiple-choice"],["Short-answer quiz","quiz-short-answer"]];
+const termsUrl=(kind,tag)=>F+"terms/terms-"+kind+"-"+tag+".pdf";
+PRINTABLES.forEach(x=>{if(x.terms)x.url=termsUrl("worksheet-matching",x.terms[0][1])});
+const termsCard=x=>`<article class="card"><span class="type">${esc(x.type)}</span><h3>${esc(x.t)}</h3><p class="muted">${esc(x.d)}</p><div class="meta">${lvlTag(x.lvl)}</div>${x.terms.map(([n,tag])=>`${n?`<p style="font-weight:700;margin:10px 0 6px">${esc(n)}</p>`:""}<div class="chips"${n?"":' style="margin-top:10px"'}>${TFILES.map(([l,k])=>`<a class="chip" style="text-decoration:none;border-color:currentColor" target="_blank" rel="noopener" href="${esc(termsUrl(k,tag))}">${esc(l)}</a>`).join("")}</div>`).join("")}</article>`;
 function card(x){
+  if(x.terms)return termsCard(x);
   const ext=x.url.startsWith("http");
   return `<article class="card"><span class="type">${esc(x.type)}</span><h3>${esc(x.t)}</h3><p class="muted">${esc(x.d)}</p><div class="meta">${lvlTag(x.lvl)}${instTag(x.inst)}</div><a class="go" href="${esc(x.url)}"${ext?' target="_blank" rel="noopener"':""}>${x.type==="Video"?"Watch":x.type==="Website"?"Visit site":x.type==="Lesson guide"?"Open guide":x.type==="Rubric"?"See rubric":"Open file"} →</a></article>`;
 }
@@ -354,6 +364,9 @@ function videos(){
    <div class="callout"><h3>Model, but avoid teaching rhythm by repetition</h3><p>Drilling a rhythm can clean it up, but it doesn’t teach students to count and play on their own. The goal is reading familiar patterns in unfamiliar combinations, so the best time to teach rhythm reading is when students meet new music.</p></div>
    <div class="callout"><h3>Flash slide strategies</h3><p>Use the same steps as the note reading slides: set a comfortable tempo, flash each slide, hide it while students say or play it, and shorten the time on screen from four beats down to one.</p></div>
   </div>
+  <h2 id="v-terms" style="margin-top:40px">Terms</h2>
+  <p class="muted" style="margin:8px 0 16px;max-width:44em">Worksheets and quizzes on the musical terms string players meet at each level, free to print and copy, with answer keys.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${PRINTABLES.filter(x=>x.terms).map(card).join("")}</div>
   <h2 id="v-sites" style="margin-top:40px">Other theory sites</h2>
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-top:16px">
    <article class="card"><span class="type">Website</span><h3>musictheory.net</h3><p class="muted">Lessons and drills you can set to each student's instrument and level.</p><a class="go" target="_blank" rel="noopener" href="https://www.musictheory.net/">Visit site →</a></article>
