@@ -161,7 +161,7 @@ footer .wrap{padding-block:24px;display:flex;justify-content:space-between;gap:1
 <header class="top"><div class="wrap">
   <a class="logo" href="#home" aria-label="StringEducation.org home"><svg class="lockup" viewBox="10 4 247 142" aria-hidden="true" style="color:var(--spruce)"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.44" d="M27.2 13.5 L37.2 43.8"/><path stroke-width="2.25" d="M37.20 43.80 C25.34 44.97 22.36 53.67 26.77 63.87 C29.32 69.76 33.32 70.42 33.16 77.99 C33.02 84.59 29.75 84.24 28.39 88.83 C27.22 92.75 27.01 97.08 27.28 101.15 C28.27 115.79 38.04 120.27 51.40 120.60"/><path stroke-width="1.62" d="M16.40 53.20 C16.39 57.81 17.32 62.09 19.57 66.14 C22.18 70.82 24.19 72.50 24.73 78.24 C25.04 81.64 24.97 85.72 22.73 88.48 C21.55 89.95 20.37 91.07 19.81 92.93 C15.57 106.80 19.43 121.97 35.20 125.40"/><path fill="currentColor" stroke="none" d="M47.27 126.82 Q50.57 137.77 52.62 141.93 Q52.03 137.33 48.73 126.38 A0.765 0.765 0 0 0 47.27 126.82Z"/></g><text x="41" y="73.5" font-family="Playfair Display, Georgia, serif" font-weight="600" font-size="31.9" fill="currentColor">String</text><text x="41" y="107.95" font-family="Playfair Display, Georgia, serif" font-weight="600" font-size="31.9" fill="currentColor">Education.org</text></svg></a>
   <nav class="main" aria-label="Main">
-    <a href="#foundations">Foundations</a><a href="#advancing">Advancing</a><a href="#theory">Literacy &amp; Creativity</a><a href="#concert">Concert Music</a><a href="#skills">Teach a Skill</a><a href="#assessment">Assessment</a><a href="#about">About</a>
+    <a href="#beginning">Beginning Technique</a><a href="#advanced">Advanced Technique</a><a href="#theory">Literacy &amp; Creativity</a><a href="#concert">Concert Music</a><a href="#skills">Teach a Skill</a><a href="#about">About</a>
   </nav>
 </div></header>
 
@@ -248,7 +248,7 @@ const SKILLS=[
  {id:"vibrato",unit:"lefthand",books:[2,3,4],t:"Vibrato",lvl:"Middle Level",d:"Step-by-step sequences for violin, viola, cello and bass, with checkpoints.",ready:true},
  {id:"rehearsal",books:[1,2,3,4],t:"Rehearsal and classroom",lvl:"All books",d:"Rehearsal strategies, routines, procedures and classroom management."}
 ];
-// Chris's five units (Advancing level only for now). Fundamentals Time (first half of class): Tone & Articulation, Left Hand, Key Fluency, Literacy & Creativity. Musical Rehearsal (second half): Concert Music, with ensemble-skill tools.
+// Chris's five units (Advanced Technique page only for now). Fundamentals Time (first half of class): Tone & Articulation, Left Hand, Key Fluency, Literacy & Creativity. Musical Rehearsal (second half): Concert Music, with ensemble-skill tools.
 const UNITS=[
  {id:"tone",t:"Tone & Articulation",d:"Tone production, rhythmic bowing patterns and articulations: slurs, staccato, detaché, spiccato and sautillé."},
  {id:"lefthand",t:"Left Hand",d:"Finger patterns, shifting, vibrato, velocity and upper positions."},
@@ -275,8 +275,8 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const SHORT={1:"Book 1",2:"Book 2",3:"Middle Level",4:"Upper Level"};
 // Two level pages. Each gathers its books; a book filter on the page narrows to one book.
 const LEVELS=[
- {id:"foundations",nav:"Foundations",title:"Foundations (Books 1–2)",books:[1,2],books_lbl:"Books 1 and 2",series:"Habits of a Successful Young String Musician, Books 1 and 2",pace:"Usually years 1 to 3",lead:"From the first day with an instrument to playing in keys, slurring and reading as a section."},
- {id:"advancing",nav:"Advancing",title:"Advancing (Middle and Upper Level)",books:[3,4],books_lbl:"Middle and Upper Level",series:"Habits of a Successful Middle Level String Musician, and Habits of a Successful String Musician, 2nd Edition",pace:"Middle school through advanced high school",lead:"Five units. Fundamentals Time: tone and articulation, left hand, key fluency, and literacy and creativity. Musical Rehearsal: concert music, with tools for ensemble skills."}
+ {id:"beginning",nav:"Beginning Technique",title:"Young Musicians (Books 1–2)",books:[1,2],books_lbl:"Books 1 and 2",series:"Habits of a Successful Young String Musician, Books 1 and 2",pace:"Usually years 1 to 3",lead:"From the first day with an instrument to playing in keys, slurring and reading as a section."},
+ {id:"advanced",nav:"Advanced Technique",title:"Middle and Upper Level Orchestras (Books 3–4)",books:[3,4],books_lbl:"Middle and Upper Level",series:"Habits of a Successful Middle Level String Musician, and Habits of a Successful String Musician, 2nd Edition",pace:"Middle school through advanced high school",lead:"Five units. Fundamentals Time: tone and articulation, left hand, key fluency, and literacy and creativity. Musical Rehearsal: concert music, with tools for ensemble skills."}
 ];
 const levelOf=n=>LEVELS.find(L=>L.books.includes(n));
 const LVL=n=>SHORT[n];
@@ -317,7 +317,6 @@ function home(){
     <a class="path" href="#theory"><span class="k">Read and watch</span><h3>Literacy &amp; Creativity</h3><p>Tutorials for every unit of Music Theory for the Successful String Musician.</p><span class="count">${VIDEO_COUNT} videos →</span></a>
     <a class="path" href="#concert"><span class="k">Rehearse</span><h3>Concert Music</h3><p>Choosing music by level, the Seven Ensemble Objectives, and rehearsal tools for any orchestra.</p><span class="count">Open Concert Music →</span></a>
     <a class="path" href="#skills"><span class="k">Teach</span><h3>Teach a skill</h3><p>Find any skill, like vibrato or intonation, without knowing which book it starts in.</p><span class="count">${liveSkills().length} skills →</span></a>
-    <a class="path" href="#assessment"><span class="k">Assess</span><h3>Assessment</h3><p>Sample rubrics for every book, and a rubric creator that builds and prints your own.</p><span class="count">${SAMPLES.length} sample rubrics →</span></a>
   </div></section>
   <section aria-labelledby="inst"><div class="sec-head"><div><h2 id="inst">Browse by instrument</h2><p>Student parts and guides for each section of your orchestra.</p></div></div>
   <div class="chips">${Object.keys(INST).map(k=>`<a class="chip t-${k}" style="text-decoration:none;border-color:currentColor" href="#printables" data-inst="${k}">${INST[k]}</a>`).join("")}</div></section>
@@ -466,7 +465,7 @@ function concert(){
   ${ol(["<b>We program what we know.</b> Find new music at reading sessions, conventions, festivals, state lists and publisher sites, ask veteran teachers for their favorite teaching pieces, and include music by underrepresented composers.","<b>We program what we like, or guess what students will like.</b> Choose good music that fits the students’ age, level and venue. To include students, offer several good options and let them pick one.","<b>We forget the audience and venue.</b> Parents, school leaders and adjudicators matter, and fall, winter, festival and spring concerts call for different music.","<b>We program music that is too hard to learn and polish in the 8–10 weeks before a concert.</b> Challenge students in Fundamentals Time with scales, etudes, sight-reading and bowing exercises, and use concert music to teach musical and ensemble skills.","<b>We plan with our eyes.</b> Save time for what you can’t see: blended tone and intonation, matching bow style, feeling the pulse together, the shape of each phrase, and the character the composer intended."])}
   </article></div>`;
 }
-const lvBook={foundations:0,advancing:0};
+const lvBook={"beginning":0,advanced:0};
 function levelPage(id,only){
   const L=LEVELS.find(x=>x.id===id);
   if(only!==undefined)lvBook[id]=only;
@@ -484,13 +483,16 @@ function levelPage(id,only){
   if(vm.length)S.push(["b-ex","Professionals perform each exercise",`<p class="muted" style="margin-bottom:12px">Free videos of every exercise from <i>${esc(L.series)}</i> played by a professional with and without accompaniment.</p>${vm.map(m=>vchips(m,"")).join("")}`]);
   if(hm.length)S.push(["b-acc","Accompaniment tracks",`<p class="muted" style="margin-bottom:12px">Free play-along tracks for every exercise, on habitsstrings.com.</p><div class="chips">${hm.map(m=>`<a class="btn ghost" target="_blank" rel="noopener" href="${m.hs}">${esc(m.short)} →</a>`).join("")}</div>`]);
   if(mm.length)S.push(["b-acc","Practice tracks",`<p class="muted" style="margin-bottom:12px">Interactive practice tracks for these books are available with a MakeMusic Cloud subscription.</p><div class="chips">${mm.map(m=>`<a class="btn ghost" target="_blank" rel="noopener" href="${m.mm}">${esc(m.short)} on MakeMusic Cloud (subscription) →</a>`).join("")}</div>`]);
-  if(sk.length){const byUnit=id==="advancing";
+  if(sk.length){const byUnit=id==="advanced";
     S.push(["b-skill",byUnit?"Units":"Teach a skill",byUnit?`<p class="muted" style="margin-bottom:12px">Fundamentals Time is the first half of class, when students learn technical skills and knowledge. Musical Rehearsal, the second half, is for concert music and ensemble skills.</p>${UNITS.filter(u=>sk.some(s=>s.unit===u.id)).map(u=>`<h3 style="margin:18px 0 4px">${esc(u.t)}</h3><p class="muted" style="margin-bottom:10px">${esc(u.d)}${u.id==="concert"?' <a href="#concert">Go to Concert Music →</a>':""}</p><div class="grid" ${G2}>${sk.filter(s=>s.unit===u.id).map(skillCard).join("")}</div>`).join("")}`:`<div class="grid" ${G2}>${sk.map(skillCard).join("")}</div>`]);}
-  if(rb.length)S.push(["b-assess","Sample rubrics",`<p class="muted" style="margin-bottom:12px">Ready-made rubrics on the 6-to-3 scale, with criteria written for each book. Open one in the rubric creator to adjust it and print it.</p><div class="grid" ${G2}>${rb.map(sampleCard).join("")}</div>`]);
-  S.push(["b-create","Rubric creator",`${bk.length>1?`<div class="tabs" role="group" aria-label="Rubric creator book" style="margin-top:0">${bk.map(n=>`<button class="chip" data-crb="${n}">${esc(SHORT[n])}</button>`).join("")}</div>`:""}<div id="cr-wrap"></div>`]);
+  S.push(["b-assess","Assessment",`<p class="muted" style="margin-bottom:12px">Every rubric uses one 6-to-3 scale (6 Excellent, 5 Minor problem, 4 Significant problem, 3 Multiple problems) and criteria written for each book. They work with any method book.</p>
+  ${rb.length?`<h3 style="margin:18px 0 4px">Sample rubrics</h3><p class="muted" style="margin-bottom:10px">Open one in the rubric creator to adjust it and print it.</p><div class="grid" ${G2}>${rb.map(sampleCard).join("")}</div>`:""}
+  <h3 id="b-create" style="margin:18px 0 10px">Rubric creator</h3>${bk.length>1?`<div class="tabs" role="group" aria-label="Rubric creator book" style="margin-top:0">${bk.map(n=>`<button class="chip" data-crb="${n}">${esc(SHORT[n])}</button>`).join("")}</div>`:""}<div id="cr-wrap"></div>
+  <h3 id="b-check" style="margin:18px 0 4px">Student checklist: ${esc(TONE_CHECK.t)}</h3><p class="muted" style="max-width:44em;margin-bottom:10px">Quick yes/no checks students use on themselves and each other, alongside the teacher's rubric. ${esc(TONE_CHECK.d)}</p>
+  <div style="overflow-x:auto">${checklistHTML(TONE_CHECK)}</div><p style="margin-top:12px"><button class="btn" data-act="print-check">Print checklist</button></p>`]);
   const skl=[...new Set(ms.flatMap(m=>m.skills))];
   app.innerHTML=`<h1>${esc(L.title)}</h1>
-  <p class="lead muted" style="margin-top:12px;max-width:44em">${id==="advancing"&&!f?esc(L.lead):esc(cap(skl.join(", ")))+"."}</p>
+  <p class="lead muted" style="margin-top:12px;max-width:44em">${id==="advanced"&&!f?esc(L.lead):esc(cap(skl.join(", ")))+"."}</p>
   <div class="tabs" role="group" aria-label="Show one book">${[0,...L.books].map(n=>`<button class="chip" aria-pressed="${n===f}" data-lvb="${n}">${n?esc(SHORT[n]):esc(L.books_lbl)}</button>`).join("")}</div>
   <div class="layout" style="margin-top:16px">
   <aside class="toc"><b>On this page</b><ol>${S.map(s=>`<li><a href="#${s[0]}">${s[1]}</a></li>`).join("")}</ol></aside>
@@ -499,7 +501,7 @@ function levelPage(id,only){
   const ps=pendingSample&&bk.includes(pendingSample.b)?pendingSample:null;pendingSample=null;
   showCreator(ps?ps.b:bk[0],ps);
   app.querySelectorAll("[data-crb]").forEach(b=>b.addEventListener("click",()=>showCreator(+b.dataset.crb)));
-  wireSamples(app);
+  wireSamples(app);wirePrintCheck(app);
   if(ps)setTimeout(()=>document.getElementById("b-create").scrollIntoView(),0);
 }
 // Card titles that replace the file-set name (Chris, 2026-11-27). The title names the book, so the card shows no book tag.
@@ -580,19 +582,10 @@ function printables(){
   draw();
 }
 
-function assessment(){
-  app.innerHTML=`<h1>Assessment</h1><p class="lead muted" style="margin-top:12px;max-width:40em">Every rubric uses one 6-to-3 scale (6 Excellent, 5 Minor problem, 4 Significant problem, 3 Multiple problems) and criteria written for each book. They work with any method book. Open a sample to adjust and print it, or build your own with the rubric creator for each level.</p>
-  ${LEVELS.map(L=>`<section><div class="sec-head"><div><h2>${esc(L.title)}</h2><p>${esc(L.books_lbl)}</p></div><a class="btn ghost" href="#${L.id}">${esc(L.nav)} rubric creator →</a></div>${L.books.map(n=>`<h3 style="margin:16px 0 10px">${esc(SHORT[n])}</h3><div class="grid">${SAMPLES.filter(r=>r.b===n).map(sampleCard).join("")}</div>`).join("")}</section>`).join("")}`;
-  app.querySelectorAll("[data-sample]").forEach(a=>{const s=SAMPLES[+a.dataset.sample];a.setAttribute("href","#"+levelOf(s.b).id);a.addEventListener("click",()=>{pendingSample=s;lvBook[levelOf(s.b).id]=0})});
-  const ck=document.createElement("section");ck.innerHTML=`<div class="sec-head"><div><h2 id="checklists">Student checklists</h2><p>Quick yes/no checks students use on themselves and each other, alongside the teacher's rubric.</p></div></div>
-  <h3 style="margin:16px 0 6px">${esc(TONE_CHECK.t)}</h3><p class="muted" style="max-width:44em;margin-bottom:10px">${esc(TONE_CHECK.d)}</p>
-  <div style="overflow-x:auto">${checklistHTML(TONE_CHECK)}</div>
-  <p style="margin-top:12px"><button class="btn" data-act="print-check">Print checklist</button></p>`;
-  app.append(ck);
-  ck.querySelector('[data-act="print-check"]').addEventListener("click",()=>{let pr=document.getElementById("print-root");if(!pr){pr=document.createElement("div");pr.id="print-root";document.body.append(pr)}
-    pr.innerHTML="";pr.append(ck.querySelector(".rub-sheet").cloneNode(true));document.body.classList.add("print-rubric");
-    const done=()=>{document.body.classList.remove("print-rubric");removeEventListener("afterprint",done)};addEventListener("afterprint",done);window.print()});
-}
+function wirePrintCheck(scope){const btn=scope.querySelector('[data-act="print-check"]');if(!btn)return;
+  btn.addEventListener("click",()=>{let pr=document.getElementById("print-root");if(!pr){pr=document.createElement("div");pr.id="print-root";document.body.append(pr)}
+    pr.innerHTML="";pr.append(scope.querySelector("#b-check ~ div .rub-sheet").cloneNode(true));document.body.classList.add("print-rubric");
+    const done=()=>{document.body.classList.remove("print-rubric");removeEventListener("afterprint",done)};addEventListener("afterprint",done);window.print()})}
 // Student checklists (Christopher Selby). Tone checklist adapted from Habits of a Successful Orchestra Director, ch. 8.
 const TONE_CHECK={t:"Tone Production Checklist",d:"Students check their own playing and a partner's, then choose one goal for home practice. Pair it with the Tone row of any rubric.",
  items:["Bow hand is flawless: fingers placed correctly, thumb and pinky curved, knuckles flexible.","Bow is perpendicular to the string and tilted correctly.","Contact point is the right distance between bridge and fingerboard.","Bow weight and speed are balanced, giving an excellent tone that projects.","The part of the bow is right for the articulation.","Articulations are well defined and in style."]};
@@ -809,10 +802,13 @@ function wireSamples(scope){scope.querySelectorAll("[data-sample]").forEach(a=>a
   e.preventDefault();showCreator(s.b,s);document.getElementById("b-create").scrollIntoView({behavior:"smooth"})}))}
 let pendingSample=null;
 
-const ROUTES={home,teaching,care,concert,"concert-music":concert,videos,theory:videos,literacy:videos,skills,vibrato,printables,assessment,about,foundations:()=>levelPage("foundations"),advancing:()=>levelPage("advancing"),beginning:()=>levelPage("foundations"),advanced:()=>levelPage("advancing"),book1:()=>levelPage("foundations",1),book2:()=>levelPage("foundations",2),book3:()=>levelPage("advancing",3),book4:()=>levelPage("advancing",4)};
-const NAV={teaching:"teaching",concert:"concert","concert-music":"concert",foundations:"foundations",advancing:"advancing",beginning:"foundations",advanced:"advancing",book1:"foundations",book2:"foundations",book3:"advancing",book4:"advancing",videos:"theory",theory:"theory",literacy:"theory",skills:"skills",vibrato:"skills",care:"skills",printables:"printables",assessment:"assessment",about:"about"};
+const ROUTES={home,teaching,care,concert,"concert-music":concert,videos,theory:videos,literacy:videos,skills,vibrato,printables,about,"beginning":()=>levelPage("beginning"),advanced:()=>levelPage("advanced"),book1:()=>levelPage("beginning",1),book2:()=>levelPage("beginning",2),book3:()=>levelPage("advanced",3),book4:()=>levelPage("advanced",4)};
+// Old routes (Foundations, Advancing, Assessment were renamed or folded in, 2026-11-29). Assessment now lives on each level page.
+const ALIAS={foundations:"beginning","books-1-2":"beginning",advancing:"advanced",assessment:"home"};
+const NAV={teaching:"teaching",concert:"concert","concert-music":"concert","beginning":"beginning",advanced:"advanced",book1:"beginning",book2:"beginning",book3:"advanced",book4:"advanced",videos:"theory",theory:"theory",literacy:"theory",skills:"skills",vibrato:"skills",care:"skills",printables:"printables",about:"about"};
 function route(){
-  const r=(location.hash||"#home").slice(1);
+  let r=(location.hash||"#home").slice(1);
+  if(ALIAS[r]){r=ALIAS[r];history.replaceState(null,"","#"+r)}
   if(r.startsWith("v-")||r.startsWith("b-")||r.startsWith("c-")||r.startsWith("m-"))return;
   (ROUTES[r]||home)();
   document.querySelectorAll("nav.main a").forEach(a=>{if(a.getAttribute("href")==="#"+NAV[r])a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
