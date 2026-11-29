@@ -231,6 +231,10 @@ const PRINTABLES=[
  {t:"Beginner Note Flash Cards",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:"#theory",d:"Violin, viola, cello and bass sets, with blank staves for student-made cards."},
  {t:"Rhythm Reading Exercises",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:RR.ex,d:"Count, clap and play: quarter notes, eighth notes and rests in 4/4."},
  {t:"Flash Rhythm Reading Slides",lit:1,type:"Slides",lvl:"Book 1",inst:"all",url:"#theory",d:"Project one rhythm at a time for whole-class reading."},
+ {t:"Terms Worksheets and Quizzes, Level 1",type:"Printable",lvl:"Book 1",inst:"all",terms:[["Part 1","level-1-part-1"],["Part 2","level-1-part-2"]],d:"A matching worksheet, a fill-in-the-blank worksheet and two 10-question quizzes for each part, all with answer keys."},
+ {t:"Terms Worksheets and Quizzes, Level 2",type:"Printable",lvl:"Book 2",inst:"all",terms:[["","level-2"]],d:"A matching worksheet, a fill-in-the-blank worksheet and two 10-question quizzes, all with answer keys. Includes a few review terms from Level 1."},
+ {t:"Terms Worksheets and Quizzes, Middle Level",type:"Printable",lvl:"Middle Level",inst:"all",terms:[["Part 1 (Level 3)","middle-level-part-1"],["Part 2 (Level 4)","middle-level-part-2"]],d:"A matching worksheet, a fill-in-the-blank worksheet and two 15-question quizzes for each part, all with answer keys. Each part includes a few review terms."},
+ {t:"Terms Worksheets and Quizzes, Upper Level",type:"Printable",lvl:"Upper Level",inst:"all",terms:[["Part 1 (Level 5)","upper-level-part-1"],["Part 2 (Level 6)","upper-level-part-2"]],d:"A matching worksheet, a fill-in-the-blank worksheet and two 15-question quizzes for each part, all with answer keys. Part 2 adds common German and French markings."},
  {t:"Instrument Parts Diagram",type:"Printable",lvl:"Book 1",inst:"all",url:F+"parts-and-care/instrument-parts-diagram.pdf",d:"Label the parts of the violin, viola, cello, bass and bow."},
  {t:"Caring for Your Instrument",type:"Printable",lvl:"Book 1",inst:"all",url:F+"parts-and-care/caring-for-your-instrument.pdf",d:"Care rules to review at home with parents, plus the steps for unpacking and packing the instrument."}
 ];
@@ -240,18 +244,17 @@ const SKILLS=[
  {id:"bow",books:[1],t:"Bow hold and right hand",lvl:"Book 1",d:"Pencil and straw bow holds, and why some teachers keep the bows until it's mastered."},
  {id:"rhythm",books:[1,2],t:"Rhythm",lvl:"Book 1",d:"Count out loud, keep a steady beat, then add the instrument."},
  {id:"reading",books:[1,2],t:"Note reading",lvl:"Book 1",d:"Flash cards, projected slides and practice websites for every instrument."},
- {id:"intonation",unit:"ensemble",books:[1,2,3,4],t:"Intonation",lvl:"Book 2",d:"Put the finger in the right place, then tune it to the ensemble."},
+ {id:"intonation",unit:"concert",books:[1,2,3,4],t:"Intonation",lvl:"Book 2",d:"Put the finger in the right place, then tune it to the ensemble."},
  {id:"vibrato",unit:"lefthand",books:[2,3,4],t:"Vibrato",lvl:"Middle Level",d:"Step-by-step sequences for violin, viola, cello and bass, with checkpoints.",ready:true},
  {id:"rehearsal",books:[1,2,3,4],t:"Rehearsal and classroom",lvl:"All books",d:"Rehearsal strategies, routines, procedures and classroom management."}
 ];
-// Chris's six Fundamentals Time units (Advancing level only for now). Fundamentals Time = first half of class; Musical Rehearsal = second half.
+// Chris's five units (Advancing level only for now). Fundamentals Time (first half of class): Tone & Articulation, Left Hand, Key Fluency, Literacy & Creativity. Musical Rehearsal (second half): Concert Music, with ensemble-skill tools.
 const UNITS=[
  {id:"tone",t:"Tone & Articulation",d:"Tone production, rhythmic bowing patterns and articulations: slurs, staccato, detaché, spiccato and sautillé."},
  {id:"lefthand",t:"Left Hand",d:"Finger patterns, shifting, vibrato, velocity and upper positions."},
- {id:"keys",t:"Key Fluency",d:"Chords, scales, tonic and dominant arpeggios, and thirds."},
- {id:"rhythm",t:"Rhythm & Reading",d:"Time signatures, rhythm reading and sight-reading practice."},
- {id:"ensemble",t:"Ensemble",d:"Listening across the ensemble, playing together and controlling tempo, blending tone and intonation, and matching articulations, styles and dynamics."},
- {id:"literacy",t:"Literacy & Creativity",d:"Music literacy, plus improvisation and composition."}
+ {id:"keys",t:"Key Fluency",d:"Scales, with arpeggios and thirds, in every key."},
+ {id:"literacy",t:"Literacy & Creativity",d:"Literacy, rhythm and sight-reading skills; theory, composition and improvisation."},
+ {id:"concert",t:"Concert Music",d:"Rehearsing concert music, with tools to improve ensemble skills: listening across the orchestra, playing together and controlling tempo, blending tone and intonation, and matching articulations, styles and dynamics."}
 ];
 const GIA="https://giamusic.com/product-streaming-videos-set/public/";
 const METHOD=[
@@ -273,7 +276,7 @@ const SHORT={1:"Book 1",2:"Book 2",3:"Middle Level",4:"Upper Level"};
 // Two level pages. Each gathers its books; a book filter on the page narrows to one book.
 const LEVELS=[
  {id:"foundations",nav:"Foundations",title:"Foundations (Books 1–2)",books:[1,2],books_lbl:"Books 1 and 2",series:"Habits of a Successful Young String Musician, Books 1 and 2",pace:"Usually years 1 to 3",lead:"From the first day with an instrument to playing in keys, slurring and reading as a section."},
- {id:"advancing",nav:"Advancing",title:"Advancing (Middle and Upper Level)",books:[3,4],books_lbl:"Middle and Upper Level",series:"Habits of a Successful Middle Level String Musician, and Habits of a Successful String Musician, 2nd Edition",pace:"Middle school through advanced high school",lead:"Fundamentals Time in six units: tone and articulation, left hand, key fluency, rhythm and reading, ensemble, and literacy and creativity."}
+ {id:"advancing",nav:"Advancing",title:"Advancing (Middle and Upper Level)",books:[3,4],books_lbl:"Middle and Upper Level",series:"Habits of a Successful Middle Level String Musician, and Habits of a Successful String Musician, 2nd Edition",pace:"Middle school through advanced high school",lead:"Five units. Fundamentals Time: tone and articulation, left hand, key fluency, and literacy and creativity. Musical Rehearsal: concert music, with tools for ensemble skills."}
 ];
 const levelOf=n=>LEVELS.find(L=>L.books.includes(n));
 const LVL=n=>SHORT[n];
@@ -282,7 +285,13 @@ function allItems(){
   const v=[];BOOKS.forEach(b=>b.units.forEach(u=>u[2].forEach(x=>v.push({t:x[0],type:"Video",lvl:"Theory Book "+b.book,inst:"all",url:VURL(x[1]),d:`Music Theory Book ${b.book}, Unit ${u[0]}: ${u[1]}`}))));
   return [...v,...PRINTABLES,...liveSkills().map(s=>({t:"Teaching "+s.t.toLowerCase(),type:"Lesson guide",lvl:bookLbl(s.books),inst:"all",url:s.ready?"#"+s.id:SKILL_URL[s.id],d:s.d})),...TEACHING.map(v=>({t:v.t,type:"Video",lvl:bookLbl(v.books),inst:"all",url:"https://youtu.be/"+v.yt,d:"Teaching in Action: "+v.d})),...SAMPLES.map(r=>({t:r.t,type:"Rubric",lvl:SHORT[r.b],inst:"all",url:"#"+levelOf(r.b).id,d:r.d}))];
 }
+// Terms worksheets and quizzes: one card per book, a row of four files per part.
+const TFILES=[["Matching","worksheet-matching"],["Fill in the blank","worksheet-fill-in"],["Multiple-choice quiz","quiz-multiple-choice"],["Short-answer quiz","quiz-short-answer"]];
+const termsUrl=(kind,tag)=>F+"terms/terms-"+kind+"-"+tag+".pdf";
+PRINTABLES.forEach(x=>{if(x.terms)x.url=termsUrl("worksheet-matching",x.terms[0][1])});
+const termsCard=x=>`<article class="card"><span class="type">${esc(x.type)}</span><h3>${esc(x.t)}</h3><p class="muted">${esc(x.d)}</p><div class="meta">${lvlTag(x.lvl)}</div>${x.terms.map(([n,tag])=>`${n?`<p style="font-weight:700;margin:10px 0 6px">${esc(n)}</p>`:""}<div class="chips"${n?"":' style="margin-top:10px"'}>${TFILES.map(([l,k])=>`<a class="chip" style="text-decoration:none;border-color:currentColor" target="_blank" rel="noopener" href="${esc(termsUrl(k,tag))}">${esc(l)}</a>`).join("")}</div>`).join("")}</article>`;
 function card(x){
+  if(x.terms)return termsCard(x);
   const ext=x.url.startsWith("http");
   return `<article class="card"><span class="type">${esc(x.type)}</span><h3>${esc(x.t)}</h3><p class="muted">${esc(x.d)}</p><div class="meta">${lvlTag(x.lvl)}${instTag(x.inst)}</div><a class="go" href="${esc(x.url)}"${ext?' target="_blank" rel="noopener"':""}>${x.type==="Video"?"Watch":x.type==="Website"?"Visit site":x.type==="Lesson guide"?"Open guide":x.type==="Rubric"?"See rubric":"Open file"} →</a></article>`;
 }
@@ -355,6 +364,9 @@ function videos(){
    <div class="callout"><h3>Model, but avoid teaching rhythm by repetition</h3><p>Drilling a rhythm can clean it up, but it doesn’t teach students to count and play on their own. The goal is reading familiar patterns in unfamiliar combinations, so the best time to teach rhythm reading is when students meet new music.</p></div>
    <div class="callout"><h3>Flash slide strategies</h3><p>Use the same steps as the note reading slides: set a comfortable tempo, flash each slide, hide it while students say or play it, and shorten the time on screen from four beats down to one.</p></div>
   </div>
+  <h2 id="v-terms" style="margin-top:40px">Terms</h2>
+  <p class="muted" style="margin:8px 0 16px;max-width:44em">Worksheets and quizzes on the musical terms string players meet at each level, free to print and copy, with answer keys.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${PRINTABLES.filter(x=>x.terms).map(card).join("")}</div>
   <h2 id="v-sites" style="margin-top:40px">Other theory sites</h2>
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-top:16px">
    <article class="card"><span class="type">Website</span><h3>musictheory.net</h3><p class="muted">Lessons and drills you can set to each student's instrument and level.</p><a class="go" target="_blank" rel="noopener" href="https://www.musictheory.net/">Visit site →</a></article>
@@ -423,7 +435,7 @@ function levelPage(id,only){
   if(hm.length)S.push(["b-acc","Accompaniment tracks",`<p class="muted" style="margin-bottom:12px">Free play-along tracks for every exercise, on habitsstrings.com.</p><div class="chips">${hm.map(m=>`<a class="btn ghost" target="_blank" rel="noopener" href="${m.hs}">${esc(m.short)} →</a>`).join("")}</div>`]);
   if(mm.length)S.push(["b-acc","Practice tracks",`<p class="muted" style="margin-bottom:12px">Interactive practice tracks for these books are available with a MakeMusic Cloud subscription.</p><div class="chips">${mm.map(m=>`<a class="btn ghost" target="_blank" rel="noopener" href="${m.mm}">${esc(m.short)} on MakeMusic Cloud (subscription) →</a>`).join("")}</div>`]);
   if(sk.length){const byUnit=id==="advancing";
-    S.push(["b-skill",byUnit?"Fundamentals Time units":"Teach a skill",byUnit?`<p class="muted" style="margin-bottom:12px">Fundamentals Time is the first half of class, when students learn technical skills and knowledge. Musical Rehearsal, the second half, is for concert music.</p>${UNITS.filter(u=>sk.some(s=>s.unit===u.id)).map(u=>`<h3 style="margin:18px 0 4px">${esc(u.t)}</h3><p class="muted" style="margin-bottom:10px">${esc(u.d)}</p><div class="grid" ${G2}>${sk.filter(s=>s.unit===u.id).map(skillCard).join("")}</div>`).join("")}`:`<div class="grid" ${G2}>${sk.map(skillCard).join("")}</div>`]);}
+    S.push(["b-skill",byUnit?"Units":"Teach a skill",byUnit?`<p class="muted" style="margin-bottom:12px">Fundamentals Time is the first half of class, when students learn technical skills and knowledge. Musical Rehearsal, the second half, is for concert music and ensemble skills.</p>${UNITS.filter(u=>sk.some(s=>s.unit===u.id)).map(u=>`<h3 style="margin:18px 0 4px">${esc(u.t)}</h3><p class="muted" style="margin-bottom:10px">${esc(u.d)}</p><div class="grid" ${G2}>${sk.filter(s=>s.unit===u.id).map(skillCard).join("")}</div>`).join("")}`:`<div class="grid" ${G2}>${sk.map(skillCard).join("")}</div>`]);}
   if(rb.length)S.push(["b-assess","Sample rubrics",`<p class="muted" style="margin-bottom:12px">Ready-made rubrics on the 6-to-3 scale, with criteria written for each book. Open one in the rubric creator to adjust it and print it.</p><div class="grid" ${G2}>${rb.map(sampleCard).join("")}</div>`]);
   S.push(["b-create","Rubric creator",`${bk.length>1?`<div class="tabs" role="group" aria-label="Rubric creator book" style="margin-top:0">${bk.map(n=>`<button class="chip" data-crb="${n}">${esc(SHORT[n])}</button>`).join("")}</div>`:""}<div id="cr-wrap"></div>`]);
   const skl=[...new Set(ms.flatMap(m=>m.skills))];
