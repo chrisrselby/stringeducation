@@ -161,7 +161,7 @@ footer .wrap{padding-block:24px;display:flex;justify-content:space-between;gap:1
 <header class="top"><div class="wrap">
   <a class="logo" href="#home" aria-label="StringEducation.org home"><svg class="lockup" viewBox="10 4 247 142" aria-hidden="true" style="color:var(--spruce)"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.44" d="M27.2 13.5 L37.2 43.8"/><path stroke-width="2.25" d="M37.20 43.80 C25.34 44.97 22.36 53.67 26.77 63.87 C29.32 69.76 33.32 70.42 33.16 77.99 C33.02 84.59 29.75 84.24 28.39 88.83 C27.22 92.75 27.01 97.08 27.28 101.15 C28.27 115.79 38.04 120.27 51.40 120.60"/><path stroke-width="1.62" d="M16.40 53.20 C16.39 57.81 17.32 62.09 19.57 66.14 C22.18 70.82 24.19 72.50 24.73 78.24 C25.04 81.64 24.97 85.72 22.73 88.48 C21.55 89.95 20.37 91.07 19.81 92.93 C15.57 106.80 19.43 121.97 35.20 125.40"/><path fill="currentColor" stroke="none" d="M47.27 126.82 Q50.57 137.77 52.62 141.93 Q52.03 137.33 48.73 126.38 A0.765 0.765 0 0 0 47.27 126.82Z"/></g><text x="41" y="73.5" font-family="Playfair Display, Georgia, serif" font-weight="600" font-size="31.9" fill="currentColor">String</text><text x="41" y="107.95" font-family="Playfair Display, Georgia, serif" font-weight="600" font-size="31.9" fill="currentColor">Education.org</text></svg></a>
   <nav class="main" aria-label="Main">
-    <a href="#books-1-2">Books 1–2</a><a href="#advanced">Advanced Orchestras</a><a href="#theory">Literacy &amp; Creativity</a><a href="#concert">Concert Music</a><a href="#skills">Teach a Skill</a><a href="#about">About</a>
+    <a href="#beginning">Beginning Technique</a><a href="#advanced">Advanced Technique</a><a href="#theory">Literacy &amp; Creativity</a><a href="#concert">Concert Music</a><a href="#skills">Teach a Skill</a><a href="#about">About</a>
   </nav>
 </div></header>
 
@@ -248,7 +248,7 @@ const SKILLS=[
  {id:"vibrato",unit:"lefthand",books:[2,3,4],t:"Vibrato",lvl:"Middle Level",d:"Step-by-step sequences for violin, viola, cello and bass, with checkpoints.",ready:true},
  {id:"rehearsal",books:[1,2,3,4],t:"Rehearsal and classroom",lvl:"All books",d:"Rehearsal strategies, routines, procedures and classroom management."}
 ];
-// Chris's five units (Advanced Orchestras page only for now). Fundamentals Time (first half of class): Tone & Articulation, Left Hand, Key Fluency, Literacy & Creativity. Musical Rehearsal (second half): Concert Music, with ensemble-skill tools.
+// Chris's five units (Advanced Technique page only for now). Fundamentals Time (first half of class): Tone & Articulation, Left Hand, Key Fluency, Literacy & Creativity. Musical Rehearsal (second half): Concert Music, with ensemble-skill tools.
 const UNITS=[
  {id:"tone",t:"Tone & Articulation",d:"Tone production, rhythmic bowing patterns and articulations: slurs, staccato, detaché, spiccato and sautillé."},
  {id:"lefthand",t:"Left Hand",d:"Finger patterns, shifting, vibrato, velocity and upper positions."},
@@ -275,8 +275,8 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const SHORT={1:"Book 1",2:"Book 2",3:"Middle Level",4:"Upper Level"};
 // Two level pages. Each gathers its books; a book filter on the page narrows to one book.
 const LEVELS=[
- {id:"books-1-2",nav:"Books 1–2",title:"Young Musicians (Books 1–2)",books:[1,2],books_lbl:"Books 1 and 2",series:"Habits of a Successful Young String Musician, Books 1 and 2",pace:"Usually years 1 to 3",lead:"From the first day with an instrument to playing in keys, slurring and reading as a section."},
- {id:"advanced",nav:"Advanced Orchestras",title:"Middle and Upper Level Orchestras (Books 3–4)",books:[3,4],books_lbl:"Middle and Upper Level",series:"Habits of a Successful Middle Level String Musician, and Habits of a Successful String Musician, 2nd Edition",pace:"Middle school through advanced high school",lead:"Five units. Fundamentals Time: tone and articulation, left hand, key fluency, and literacy and creativity. Musical Rehearsal: concert music, with tools for ensemble skills."}
+ {id:"beginning",nav:"Beginning Technique",title:"Young Musicians (Books 1–2)",books:[1,2],books_lbl:"Books 1 and 2",series:"Habits of a Successful Young String Musician, Books 1 and 2",pace:"Usually years 1 to 3",lead:"From the first day with an instrument to playing in keys, slurring and reading as a section."},
+ {id:"advanced",nav:"Advanced Technique",title:"Middle and Upper Level Orchestras (Books 3–4)",books:[3,4],books_lbl:"Middle and Upper Level",series:"Habits of a Successful Middle Level String Musician, and Habits of a Successful String Musician, 2nd Edition",pace:"Middle school through advanced high school",lead:"Five units. Fundamentals Time: tone and articulation, left hand, key fluency, and literacy and creativity. Musical Rehearsal: concert music, with tools for ensemble skills."}
 ];
 const levelOf=n=>LEVELS.find(L=>L.books.includes(n));
 const LVL=n=>SHORT[n];
@@ -465,7 +465,7 @@ function concert(){
   ${ol(["<b>We program what we know.</b> Find new music at reading sessions, conventions, festivals, state lists and publisher sites, ask veteran teachers for their favorite teaching pieces, and include music by underrepresented composers.","<b>We program what we like, or guess what students will like.</b> Choose good music that fits the students’ age, level and venue. To include students, offer several good options and let them pick one.","<b>We forget the audience and venue.</b> Parents, school leaders and adjudicators matter, and fall, winter, festival and spring concerts call for different music.","<b>We program music that is too hard to learn and polish in the 8–10 weeks before a concert.</b> Challenge students in Fundamentals Time with scales, etudes, sight-reading and bowing exercises, and use concert music to teach musical and ensemble skills.","<b>We plan with our eyes.</b> Save time for what you can’t see: blended tone and intonation, matching bow style, feeling the pulse together, the shape of each phrase, and the character the composer intended."])}
   </article></div>`;
 }
-const lvBook={"books-1-2":0,advanced:0};
+const lvBook={"beginning":0,advanced:0};
 function levelPage(id,only){
   const L=LEVELS.find(x=>x.id===id);
   if(only!==undefined)lvBook[id]=only;
@@ -802,10 +802,10 @@ function wireSamples(scope){scope.querySelectorAll("[data-sample]").forEach(a=>a
   e.preventDefault();showCreator(s.b,s);document.getElementById("b-create").scrollIntoView({behavior:"smooth"})}))}
 let pendingSample=null;
 
-const ROUTES={home,teaching,care,concert,"concert-music":concert,videos,theory:videos,literacy:videos,skills,vibrato,printables,about,"books-1-2":()=>levelPage("books-1-2"),advanced:()=>levelPage("advanced"),book1:()=>levelPage("books-1-2",1),book2:()=>levelPage("books-1-2",2),book3:()=>levelPage("advanced",3),book4:()=>levelPage("advanced",4)};
+const ROUTES={home,teaching,care,concert,"concert-music":concert,videos,theory:videos,literacy:videos,skills,vibrato,printables,about,"beginning":()=>levelPage("beginning"),advanced:()=>levelPage("advanced"),book1:()=>levelPage("beginning",1),book2:()=>levelPage("beginning",2),book3:()=>levelPage("advanced",3),book4:()=>levelPage("advanced",4)};
 // Old routes (Foundations, Advancing, Assessment were renamed or folded in, 2026-11-29). Assessment now lives on each level page.
-const ALIAS={foundations:"books-1-2",beginning:"books-1-2",advancing:"advanced",assessment:"home"};
-const NAV={teaching:"teaching",concert:"concert","concert-music":"concert","books-1-2":"books-1-2",advanced:"advanced",book1:"books-1-2",book2:"books-1-2",book3:"advanced",book4:"advanced",videos:"theory",theory:"theory",literacy:"theory",skills:"skills",vibrato:"skills",care:"skills",printables:"printables",about:"about"};
+const ALIAS={foundations:"beginning","books-1-2":"beginning",advancing:"advanced",assessment:"home"};
+const NAV={teaching:"teaching",concert:"concert","concert-music":"concert","beginning":"beginning",advanced:"advanced",book1:"beginning",book2:"beginning",book3:"advanced",book4:"advanced",videos:"theory",theory:"theory",literacy:"theory",skills:"skills",vibrato:"skills",care:"skills",printables:"printables",about:"about"};
 function route(){
   let r=(location.hash||"#home").slice(1);
   if(ALIAS[r]){r=ALIAS[r];history.replaceState(null,"","#"+r)}
