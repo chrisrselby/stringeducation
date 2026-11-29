@@ -161,7 +161,7 @@ footer .wrap{padding-block:24px;display:flex;justify-content:space-between;gap:1
 <header class="top"><div class="wrap">
   <a class="logo" href="#home" aria-label="StringEducation.org home"><svg class="lockup" viewBox="10 4 247 142" aria-hidden="true" style="color:var(--spruce)"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.44" d="M27.2 13.5 L37.2 43.8"/><path stroke-width="2.25" d="M37.20 43.80 C25.34 44.97 22.36 53.67 26.77 63.87 C29.32 69.76 33.32 70.42 33.16 77.99 C33.02 84.59 29.75 84.24 28.39 88.83 C27.22 92.75 27.01 97.08 27.28 101.15 C28.27 115.79 38.04 120.27 51.40 120.60"/><path stroke-width="1.62" d="M16.40 53.20 C16.39 57.81 17.32 62.09 19.57 66.14 C22.18 70.82 24.19 72.50 24.73 78.24 C25.04 81.64 24.97 85.72 22.73 88.48 C21.55 89.95 20.37 91.07 19.81 92.93 C15.57 106.80 19.43 121.97 35.20 125.40"/><path fill="currentColor" stroke="none" d="M47.27 126.82 Q50.57 137.77 52.62 141.93 Q52.03 137.33 48.73 126.38 A0.765 0.765 0 0 0 47.27 126.82Z"/></g><text x="41" y="73.5" font-family="Playfair Display, Georgia, serif" font-weight="600" font-size="31.9" fill="currentColor">String</text><text x="41" y="107.95" font-family="Playfair Display, Georgia, serif" font-weight="600" font-size="31.9" fill="currentColor">Education.org</text></svg></a>
   <nav class="main" aria-label="Main">
-    <a href="#foundations">Foundations</a><a href="#advancing">Advancing</a><a href="#theory">Literacy &amp; Creativity</a><a href="#skills">Teach a Skill</a><a href="#assessment">Assessment</a><a href="#about">About</a>
+    <a href="#foundations">Foundations</a><a href="#advancing">Advancing</a><a href="#theory">Literacy &amp; Creativity</a><a href="#concert">Concert Music</a><a href="#skills">Teach a Skill</a><a href="#assessment">Assessment</a><a href="#about">About</a>
   </nav>
 </div></header>
 
@@ -254,7 +254,7 @@ const UNITS=[
  {id:"lefthand",t:"Left Hand",d:"Finger patterns, shifting, vibrato, velocity and upper positions."},
  {id:"keys",t:"Key Fluency",d:"Scales, with arpeggios and thirds, in every key."},
  {id:"literacy",t:"Literacy & Creativity",d:"Literacy, rhythm and sight-reading skills; theory, composition and improvisation."},
- {id:"concert",t:"Concert Music",d:"Rehearsing concert music, with tools to improve ensemble skills: listening across the orchestra, playing together and controlling tempo, blending tone and intonation, and matching articulations, styles and dynamics."}
+ {id:"concert",t:"Concert Music",d:"Rehearsing concert music with the Seven Ensemble Objectives: playing together, rhythm, tone, intonation, articulation, dynamics and musical expression. The level comes from the music you choose."}
 ];
 const GIA="https://giamusic.com/product-streaming-videos-set/public/";
 const METHOD=[
@@ -315,6 +315,7 @@ function home(){
   <section aria-labelledby="more"><div class="sec-head"><h2 id="more">Across all books</h2></div>
   <div class="grid">
     <a class="path" href="#theory"><span class="k">Read and watch</span><h3>Literacy &amp; Creativity</h3><p>Tutorials for every unit of Music Theory for the Successful String Musician.</p><span class="count">${VIDEO_COUNT} videos →</span></a>
+    <a class="path" href="#concert"><span class="k">Rehearse</span><h3>Concert Music</h3><p>Choosing music by level, the Seven Ensemble Objectives, and rehearsal tools for any orchestra.</p><span class="count">Open Concert Music →</span></a>
     <a class="path" href="#skills"><span class="k">Teach</span><h3>Teach a skill</h3><p>Find any skill, like vibrato or intonation, without knowing which book it starts in.</p><span class="count">${liveSkills().length} skills →</span></a>
     <a class="path" href="#assessment"><span class="k">Assess</span><h3>Assessment</h3><p>Sample rubrics for every book, and a rubric creator that builds and prints your own.</p><span class="count">${SAMPLES.length} sample rubrics →</span></a>
   </div></section>
@@ -416,6 +417,55 @@ function teaching(){
   <div class="grid" style="margin-top:24px">${TEACHING.map(teachCard).join("")}</div>`;
 }
 const G2='style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))"';
+// Concert Music (Unit 4, Musical Rehearsal). Not leveled by skill: the level comes from the music chosen, and the Seven
+// Ensemble Objectives apply at every level (Chris, 2026-11-29). Source: Chris's 2026 handout "Selecting and Teaching Concert Music".
+// Video tips: add {obj:1-7,t:"Tuning Tip #1. ...",yt:"<YouTube id>",min:3}. Planned (show only once each video exists):
+// Tuning Tips #1-5 (obj 4), Tone Tip #1 (obj 3), Time Tips #1-2 (obj 2), Ensemble Tip #1 (obj 1).
+const CM_TIPS=[];
+const CM_LEVELS=[["1: Beginning (Book 1)","Beginner pieces, easier than festival Level 1",""],["2: Developing (Book 2)","Festival 1–1.5","1"],["3: Intermediate (Middle Level)","Festival 1.5–2","1.5"],["4: Proficient (Middle Level)","Festival 2.5–3","2.5"],["5: Advanced (Upper Level)","Festival 3.5–4","3.5"],["6: Artist (Upper Level)","Festival 4.5–6","4.5"]];
+const CM_OBJ=[
+ ["Ensemble Technique","Breathe, move, cue and perform together in synchrony with other musicians.",["Teach students to breathe and move together, and let leaders cue entrances.","Have students watch their stand partner. Is your partner using good left and right hand technique, bowing parallel to the bridge, and playing the right note and rhythm?"]],
+ ["Ensemble Rhythm","Perform accurate rhythms together within a synchronized pulse and a musically convincing tempo.",["Feel the pulse together, even through an accelerando or ritard.","Breathe at the end of the phrase, and let others finish one phrase before starting the next.","Build it in steps: pulse alone, then rhythm over a steady pulse, then rhythm against a different rhythm."]],
+ ["Ensemble Tone","Use the same bow weight, speed and contact point as the other members of the section to create a well-blended ensemble tone and timbre.",["Teach students to agree on bow weight, speed and contact point to create matching timbres that blend together.","Teach leaders to blend with their section."]],
+ ["Ensemble Intonation","Finely tune one’s own notes to be in tune with other musicians.",["Tuning to each other is different from “playing in tune.” Students learn to tune their notes to another person’s unison, octave, fifth, fourth, third, sixth, seventh and second.","Practice tuning to and blending with each other during tuning time, with chords and canons: a tonic chord in sections (root, third and fifth), I–IV–V–I, chorales and scale canons."]],
+ ["Ensemble Articulation","Perform the same bowings, articulations and styles in the same part of the bow as other members of one’s section.",["This is more than bowing in the same direction. Students also use the same part of the bow and the same stroke."]],
+ ["Ensemble Dynamics","Use a volume that blends with the section, that balances the importance of one’s own part with the parts of other sections, and that agrees with other players through the peaks, valleys and points in between of all dynamics and phrasing.",["Performing dynamics is different from agreeing on which note is the top of the phrase, and how loud it should be.","Are students getting louder and softer at the same rate?","Do they know who has the melody, and why that matters?"]],
+ ["Ensemble Musical Expression","Convey clear and musically expressive ideas that go beyond the notes on the page: character, style, interpretation, beauty, intensity, mood and emotion.",["What story is the music telling?","What character or mood does the composer want, and what do we need to do to convey it?","What is your interpretation? Do you agree with another one, and why or why not?"]]];
+function concert(){
+  const ol=(a,cls)=>`<ol class="${cls||"steps"}" style="margin-top:10px">${a.map(x=>`<li><span>${x}</span></li>`).join("")}</ol>`;
+  const ul=a=>`<ul style="margin:8px 0 0;padding-left:20px">${a.map(x=>`<li style="margin-bottom:4px">${x}</li>`).join("")}</ul>`;
+  const tipCard=v=>`<article class="card"><span class="type">Video tip · ${v.min} min</span><h3>${esc(v.t)}</h3><p class="muted">${esc(CM_OBJ[v.obj-1][0])}</p><a class="go" href="https://youtu.be/${v.yt}" target="_blank" rel="noopener">Watch →</a></article>`;
+  const S=[["m-music","Choosing music by level"],["m-objectives","The Seven Ensemble Objectives"]];
+  if(CM_TIPS.length)S.push(["m-tips","Video tips"]);
+  S.push(["m-tools","Rehearsal tools"],["m-pitfalls","Selecting concert music: five pitfalls"]);
+  app.innerHTML=`<h1>Concert Music</h1>
+  <p class="lead muted" style="margin-top:12px;max-width:44em">The goal of teaching concert music is for students to express clear musical ideas and styles as an ensemble through the performance of orchestral music. Teaching notes and rhythms is not making music.</p>
+  <div class="layout" style="margin-top:16px">
+  <aside class="toc"><b>On this page</b><ol>${S.map(s=>`<li><a href="#${s[0]}">${s[1]}</a></li>`).join("")}</ol></aside>
+  <article class="article">
+  <p class="intro">Concert Music is the Musical Rehearsal half of class. New technique is taught in Fundamentals Time; concert music is where students learn to perform those skills together. The level comes from the music you choose, and the seven ensemble objectives stay the same at every level.</p>
+  <h2 id="m-music">Choosing music by level</h2>
+  <p>Choose music with notes, rhythms and articulations your students have already learned, 1 to 2 levels below the new skills you are teaching in Fundamentals Time. Ask whether they can play it with a great tone, not just the right notes. Don’t trust the publisher’s difficulty rating, and program slow pieces only when students can sustain notes with vibrato.</p>
+  <div style="overflow-x:auto;margin-top:12px"><table class="rub" style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:6px 8px">Student level</th><th style="text-align:left;padding:6px 8px">School Orchestra Music List</th></tr></thead><tbody>${CM_LEVELS.map(r=>`<tr><td style="padding:6px 8px">Level ${esc(r[0])}</td><td style="padding:6px 8px">${r[2]?`<a href="music-list.html#lvl=${r[2]}">${esc(r[1])}</a>`:esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
+  <p class="muted" style="margin-top:8px">For chorales, use the chorales in <i>Habits of a Successful Middle Level String Musician</i> at Levels 3–4, and the chorales and orchestral excerpts in <i>Habits of a Successful String Musician</i> at Levels 5–6.</p>
+  <div class="chips" style="margin-top:12px"><a class="btn ghost" href="music-list.html">Open the School Orchestra Music List →</a></div>
+  <p class="muted" style="margin-top:8px">More than 10,000 string and full orchestra pieces from 13 state concert festival lists, merged onto one six-level scale. Filter by level, ensemble, state or composer.</p>
+  <h2 id="m-objectives">The Seven Ensemble Objectives</h2>
+  <p>These objectives work for an orchestra at any level, from Level 1 to 6, so they can hang on the wall behind you all year. Your curriculum stays the same, even when your music changes. Students make the adjustments in their own playing to:</p>
+  <ol style="margin-top:12px;padding-left:22px">${CM_OBJ.map((o,i)=>{const t=CM_TIPS.filter(v=>v.obj===i+1);return `<li style="margin-bottom:14px"><b>${esc(o[0])}.</b> ${esc(o[1])}${ul(o[2].map(esc))}${t.length?`<p style="margin-top:6px">Video tips: ${t.map(v=>`<a href="https://youtu.be/${v.yt}" target="_blank" rel="noopener">${esc(v.t)}</a>`).join(", ")}</p>`:""}</li>`}).join("")}</ol>
+  ${CM_TIPS.length?`<h2 id="m-tips">Video tips</h2><p>Short videos on getting an orchestra to play concert music more accurately and more musically.</p><div class="grid" ${G2}>${CM_TIPS.map(tipCard).join("")}</div>`:""}
+  <h2 id="m-tools">Rehearsal tools</h2>
+  <h3>Stop conducting</h3>
+  <p>The best way to build ensemble skills is to get off the podium and show students how to:</p>
+  ${ul(["Cue, move and breathe together","Count for themselves and own their entrances","Blend their tone with their stand partner’s","Follow their section leader’s bowings and part of the bow","Share their own opinion of how the music should go"])}
+  <h3 style="margin-top:18px">Teach with questions instead of orders</h3>
+  ${ul(["What part of the bow is your section leader using?","What kind of tone is your stand partner making?","Does your C# match your section’s C#? Is it in tune with the cellos’ A?","Who has the melody at m. 36? Who leads the cue, and who plays softly?","What is happening during your rest there?","Where is the top of the phrase?"])}
+  <h3 style="margin-top:18px">Seven conducting tips</h3>
+  ${ol(["Stop counting off. Click, prep, play!","Keep your pattern clean and simple. No jerks.","Conduct lines with your left hand.","Change it up: use different tempos.","Don’t follow the orchestra. Make them follow you.","If students don’t understand a gesture, teach it.","Record yourself on video."])}
+  <h2 id="m-pitfalls">Selecting concert music: five pitfalls</h2>
+  ${ol(["<b>We program what we know.</b> Find new music at reading sessions, conventions, festivals, state lists and publisher sites, ask veteran teachers for their favorite teaching pieces, and include music by underrepresented composers.","<b>We program what we like, or guess what students will like.</b> Choose good music that fits the students’ age, level and venue. To include students, offer several good options and let them pick one.","<b>We forget the audience and venue.</b> Parents, school leaders and adjudicators matter, and fall, winter, festival and spring concerts call for different music.","<b>We program music that is too hard to learn and polish in the 8–10 weeks before a concert.</b> Challenge students in Fundamentals Time with scales, etudes, sight-reading and bowing exercises, and use concert music to teach musical and ensemble skills.","<b>We plan with our eyes.</b> Save time for what you can’t see: blended tone and intonation, matching bow style, feeling the pulse together, the shape of each phrase, and the character the composer intended."])}
+  </article></div>`;
+}
 const lvBook={foundations:0,advancing:0};
 function levelPage(id,only){
   const L=LEVELS.find(x=>x.id===id);
@@ -435,7 +485,7 @@ function levelPage(id,only){
   if(hm.length)S.push(["b-acc","Accompaniment tracks",`<p class="muted" style="margin-bottom:12px">Free play-along tracks for every exercise, on habitsstrings.com.</p><div class="chips">${hm.map(m=>`<a class="btn ghost" target="_blank" rel="noopener" href="${m.hs}">${esc(m.short)} →</a>`).join("")}</div>`]);
   if(mm.length)S.push(["b-acc","Practice tracks",`<p class="muted" style="margin-bottom:12px">Interactive practice tracks for these books are available with a MakeMusic Cloud subscription.</p><div class="chips">${mm.map(m=>`<a class="btn ghost" target="_blank" rel="noopener" href="${m.mm}">${esc(m.short)} on MakeMusic Cloud (subscription) →</a>`).join("")}</div>`]);
   if(sk.length){const byUnit=id==="advancing";
-    S.push(["b-skill",byUnit?"Units":"Teach a skill",byUnit?`<p class="muted" style="margin-bottom:12px">Fundamentals Time is the first half of class, when students learn technical skills and knowledge. Musical Rehearsal, the second half, is for concert music and ensemble skills.</p>${UNITS.filter(u=>sk.some(s=>s.unit===u.id)).map(u=>`<h3 style="margin:18px 0 4px">${esc(u.t)}</h3><p class="muted" style="margin-bottom:10px">${esc(u.d)}</p><div class="grid" ${G2}>${sk.filter(s=>s.unit===u.id).map(skillCard).join("")}</div>`).join("")}`:`<div class="grid" ${G2}>${sk.map(skillCard).join("")}</div>`]);}
+    S.push(["b-skill",byUnit?"Units":"Teach a skill",byUnit?`<p class="muted" style="margin-bottom:12px">Fundamentals Time is the first half of class, when students learn technical skills and knowledge. Musical Rehearsal, the second half, is for concert music and ensemble skills.</p>${UNITS.filter(u=>sk.some(s=>s.unit===u.id)).map(u=>`<h3 style="margin:18px 0 4px">${esc(u.t)}</h3><p class="muted" style="margin-bottom:10px">${esc(u.d)}${u.id==="concert"?' <a href="#concert">Go to Concert Music →</a>':""}</p><div class="grid" ${G2}>${sk.filter(s=>s.unit===u.id).map(skillCard).join("")}</div>`).join("")}`:`<div class="grid" ${G2}>${sk.map(skillCard).join("")}</div>`]);}
   if(rb.length)S.push(["b-assess","Sample rubrics",`<p class="muted" style="margin-bottom:12px">Ready-made rubrics on the 6-to-3 scale, with criteria written for each book. Open one in the rubric creator to adjust it and print it.</p><div class="grid" ${G2}>${rb.map(sampleCard).join("")}</div>`]);
   S.push(["b-create","Rubric creator",`${bk.length>1?`<div class="tabs" role="group" aria-label="Rubric creator book" style="margin-top:0">${bk.map(n=>`<button class="chip" data-crb="${n}">${esc(SHORT[n])}</button>`).join("")}</div>`:""}<div id="cr-wrap"></div>`]);
   const skl=[...new Set(ms.flatMap(m=>m.skills))];
@@ -759,11 +809,11 @@ function wireSamples(scope){scope.querySelectorAll("[data-sample]").forEach(a=>a
   e.preventDefault();showCreator(s.b,s);document.getElementById("b-create").scrollIntoView({behavior:"smooth"})}))}
 let pendingSample=null;
 
-const ROUTES={home,teaching,care,videos,theory:videos,literacy:videos,skills,vibrato,printables,assessment,about,foundations:()=>levelPage("foundations"),advancing:()=>levelPage("advancing"),beginning:()=>levelPage("foundations"),advanced:()=>levelPage("advancing"),book1:()=>levelPage("foundations",1),book2:()=>levelPage("foundations",2),book3:()=>levelPage("advancing",3),book4:()=>levelPage("advancing",4)};
-const NAV={teaching:"teaching",foundations:"foundations",advancing:"advancing",beginning:"foundations",advanced:"advancing",book1:"foundations",book2:"foundations",book3:"advancing",book4:"advancing",videos:"theory",theory:"theory",literacy:"theory",skills:"skills",vibrato:"skills",care:"skills",printables:"printables",assessment:"assessment",about:"about"};
+const ROUTES={home,teaching,care,concert,"concert-music":concert,videos,theory:videos,literacy:videos,skills,vibrato,printables,assessment,about,foundations:()=>levelPage("foundations"),advancing:()=>levelPage("advancing"),beginning:()=>levelPage("foundations"),advanced:()=>levelPage("advancing"),book1:()=>levelPage("foundations",1),book2:()=>levelPage("foundations",2),book3:()=>levelPage("advancing",3),book4:()=>levelPage("advancing",4)};
+const NAV={teaching:"teaching",concert:"concert","concert-music":"concert",foundations:"foundations",advancing:"advancing",beginning:"foundations",advanced:"advancing",book1:"foundations",book2:"foundations",book3:"advancing",book4:"advancing",videos:"theory",theory:"theory",literacy:"theory",skills:"skills",vibrato:"skills",care:"skills",printables:"printables",assessment:"assessment",about:"about"};
 function route(){
   const r=(location.hash||"#home").slice(1);
-  if(r.startsWith("v-")||r.startsWith("b-")||r.startsWith("c-"))return;
+  if(r.startsWith("v-")||r.startsWith("b-")||r.startsWith("c-")||r.startsWith("m-"))return;
   (ROUTES[r]||home)();
   document.querySelectorAll("nav.main a").forEach(a=>{if(a.getAttribute("href")==="#"+NAV[r])a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   window.scrollTo(0,0);
