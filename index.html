@@ -528,7 +528,7 @@ function mergeBooks(list,bk){
   const repl=(test,box)=>{const i=list.findIndex(test);if(i<0)return;const b=box(list.filter(test));list=list.filter(x=>!test(x));list.splice(i,0,b)};
   repl(x=>x.parts&&/Warm Ups/.test(x.t),g=>bookBox("Printable","Printable Bowing, Intonation, and Scale Warm Ups","Full score and student parts for violin, viola, cello and bass.",g.map(x=>[x.lvl,`<div class="chips" style="margin-top:10px">${x.parts.map(([n,u,i])=>chipA(u,n,i)).join("")}</div>`])));
   repl(x=>x.terms,g=>bookBox("Printable","Terms Worksheets and Quizzes","A matching worksheet, a fill-in-the-blank worksheet and two quizzes, all with answer keys.",g.map(x=>[x.lvl,termRows(x)])));
-  repl(x=>/parts-and-care\//.test(x.url||""),g=>bookBox("Printable","Instrument Parts and Care","Label the parts of each instrument and the bow, and send home care rules plus the steps for unpacking and packing.",[[g[0].lvl,`<div class="chips" style="margin-top:10px">${g.map(x=>chipA(x.url,x.t)).join("")}</div>`]]));
+  list=list.filter(x=>!/parts-and-care\//.test(x.url||"")); // in the Instrument parts and care lesson (Teach a skill), Chris 2026-12-06
   return list}
 const partsCard=x=>`<article class="card"><span class="type">${esc(x.type)}</span><h3>${esc(x.t)}</h3><p class="muted">${esc(x.d)}</p>${x.noTag?"":`<div class="meta">${lvlTag(x.lvl)}</div>`}<div class="chips">${x.parts.map(([n,u,i])=>`<a class="chip t-${i}" style="text-decoration:none;border-color:currentColor" target="_blank" rel="noopener" href="${esc(u)}">${esc(n)}</a>`).join("")}</div></article>`;
 function showCreator(n,preset){
