@@ -478,7 +478,7 @@ function levelPage(id,only){
   const vm=ms.filter(m=>m.vids);
   const vchips=(m,frag)=>`<div style="margin-bottom:12px">${bk.length>1?`<p style="font-weight:700;margin-bottom:6px">${esc(m.short)}</p>`:""}<div class="chips">${Object.entries(m.vids).map(([k,id])=>`<a class="chip t-${k}" style="text-decoration:none;border-color:currentColor" target="_blank" rel="noopener" href="${GIA+id+frag}">${INST[k]} →</a>`).join("")}</div></div>`;
   if(vm.length)S.push(["b-tut","Clinic videos",`<p class="muted" style="margin-bottom:12px">Free clinic videos for each instrument addressing Instrument Position, Left Hand, Right Hand, Tone Production, Shifting, Vibrato and more.</p>${vm.map(m=>vchips(m,"#tab=clinics")).join("")}`]);
-  if(res.length)S.push(["b-res","Resources",`<div class="grid" ${G2}>${litBox(groupParts(res)).map(x=>x.parts?partsCard(x):x.litBox?x.html:card(x)).join("")}</div>`]);
+  if(res.length)S.push(["b-res","Resources",`<div class="grid" ${G2}>${mergeBooks(litBox(groupParts(res)),bk).map(x=>x.parts?partsCard(x):x.litBox?x.html:card(x)).join("")}</div>`]);
   const hm=ms.filter(m=>m.hs), mm=ms.filter(m=>m.mm);
   if(vm.length)S.push(["b-ex","Professionals perform each exercise",`<p class="muted" style="margin-bottom:12px">Free videos of every exercise from <i>${esc(L.series)}</i> played by a professional with and without accompaniment.</p>${vm.map(m=>vchips(m,"")).join("")}`]);
   if(hm.length)S.push(["b-acc","Accompaniment tracks",`<p class="muted" style="margin-bottom:12px">Free play-along tracks for every exercise, on habitsstrings.com.</p><div class="chips">${hm.map(m=>`<a class="btn ghost" target="_blank" rel="noopener" href="${m.hs}">${esc(m.short)} →</a>`).join("")}</div>`]);
@@ -502,6 +502,7 @@ function levelPage(id,only){
   showCreator(ps?ps.b:bk[0],ps);
   app.querySelectorAll("[data-crb]").forEach(b=>b.addEventListener("click",()=>showCreator(+b.dataset.crb)));
   wireSamples(app);wirePrintCheck(app);
+  app.querySelectorAll("[data-bb]").forEach(b=>b.addEventListener("click",()=>{const box=b.closest("article");box.querySelectorAll("[data-bb]").forEach(x=>x.setAttribute("aria-pressed",x===b));box.querySelectorAll("[data-bp]").forEach(p=>p.hidden=p.dataset.bp!==b.dataset.bb)}));
   if(ps)setTimeout(()=>document.getElementById("b-create").scrollIntoView(),0);
 }
 // Card titles that replace the file-set name (Chris, 2026-11-27). The title names the book, so the card shows no book tag.
@@ -518,6 +519,17 @@ function groupParts(list){const out=[],g={};
     if(!g[m[1]]){g[m[1]]={t:o?o.t:m[1],type:x.type,lvl:x.lvl,d:o?o.d:"",noTag:!!o,parts:[]};out.push(g[m[1]])}
     if(x.inst==="all"&&!o)g[m[1]].d=x.d;g[m[1]].parts.push([m[2],x.url,x.inst])});
   return out}
+// One card per resource, with a button per book under the title (Chris, 2026-12-06): warm ups, terms, parts and care.
+const chipA=(u,l,i)=>`<a class="chip${i?" t-"+i:""}" style="text-decoration:none;border-color:currentColor" target="_blank" rel="noopener" href="${esc(u)}">${esc(l)}</a>`;
+function bookBox(type,t,d,panels){const one=panels.length===1;
+  return {litBox:1,html:`<article class="card"><span class="type">${esc(type)}</span><h3>${esc(t)}</h3>${one?"":`<div class="tabs" role="group" aria-label="Choose a book" style="margin:10px 0 0">${panels.map(([l],i)=>`<button class="chip" aria-pressed="${!i}" data-bb="${i}">${esc(l)}</button>`).join("")}</div>`}<p class="muted" style="margin-top:10px">${esc(d)}</p>${panels.map(([,h],i)=>`<div data-bp="${i}"${i?" hidden":""}>${h}</div>`).join("")}</article>`}}
+const termRows=x=>x.terms.map(([n,tag])=>`${n?`<p style="font-weight:700;margin:10px 0 6px">${esc(n)}</p>`:""}<div class="chips"${n?"":' style="margin-top:10px"'}>${TFILES.map(([l,k])=>chipA(termsUrl(k,tag),l)).join("")}</div>`).join("");
+function mergeBooks(list,bk){
+  const repl=(test,box)=>{const i=list.findIndex(test);if(i<0)return;const b=box(list.filter(test));list=list.filter(x=>!test(x));list.splice(i,0,b)};
+  repl(x=>x.parts&&/Warm Ups/.test(x.t),g=>bookBox("Printable","Printable Bowing, Intonation, and Scale Warm Ups","Full score and student parts for violin, viola, cello and bass.",g.map(x=>[x.lvl,`<div class="chips" style="margin-top:10px">${x.parts.map(([n,u,i])=>chipA(u,n,i)).join("")}</div>`])));
+  repl(x=>x.terms,g=>bookBox("Printable","Terms Worksheets and Quizzes","A matching worksheet, a fill-in-the-blank worksheet and two quizzes, all with answer keys.",g.map(x=>[x.lvl,termRows(x)])));
+  repl(x=>/parts-and-care\//.test(x.url||""),g=>bookBox("Printable","Instrument Parts and Care","Label the parts of each instrument and the bow, and send home care rules plus the steps for unpacking and packing.",[[g[0].lvl,`<div class="chips" style="margin-top:10px">${g.map(x=>chipA(x.url,x.t)).join("")}</div>`]]));
+  return list}
 const partsCard=x=>`<article class="card"><span class="type">${esc(x.type)}</span><h3>${esc(x.t)}</h3><p class="muted">${esc(x.d)}</p>${x.noTag?"":`<div class="meta">${lvlTag(x.lvl)}</div>`}<div class="chips">${x.parts.map(([n,u,i])=>`<a class="chip t-${i}" style="text-decoration:none;border-color:currentColor" target="_blank" rel="noopener" href="${esc(u)}">${esc(n)}</a>`).join("")}</div></article>`;
 function showCreator(n,preset){
   const w=document.getElementById("cr-wrap");if(!w)return;
