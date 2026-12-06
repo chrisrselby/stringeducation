@@ -73,6 +73,7 @@ section{margin-top:48px}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .sec-head p{color:var(--muted)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+h2[id],h3[id]{scroll-margin-top:110px}
 .chip{font:inherit;font-size:.9rem;font-weight:700;padding:7px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor;line-height:1.5}
@@ -477,11 +478,12 @@ function levelPage(id,only){
   if(tv.length)S.push(["b-teach","Teaching in Action",`<div class="grid" ${G2}>${tv.map(teachCard).join("")}</div>`]);
   const vm=ms.filter(m=>m.vids);
   const vchips=(m,frag)=>`<div style="margin-bottom:12px">${bk.length>1?`<p style="font-weight:700;margin-bottom:6px">${esc(m.short)}</p>`:""}<div class="chips">${Object.entries(m.vids).map(([k,id])=>`<a class="chip t-${k}" style="text-decoration:none;border-color:currentColor" target="_blank" rel="noopener" href="${GIA+id+frag}">${INST[k]} →</a>`).join("")}</div></div>`;
-  if(vm.length)S.push(["b-tut","Clinic videos",`<p class="muted" style="margin-bottom:12px">Free clinic videos for each instrument addressing Instrument Position, Left Hand, Right Hand, Tone Production, Shifting, Vibrato and more.</p>${vm.map(m=>vchips(m,"#tab=clinics")).join("")}`]);
-  if(res.length)S.push(["b-res","Resources",`<div class="grid" ${G2}>${mergeBooks(litBox(groupParts(res)),bk).map(x=>x.parts?partsCard(x):x.litBox?x.html:card(x)).join("")}</div>`]);
-  const hm=ms.filter(m=>m.hs), mm=ms.filter(m=>m.mm);
-  if(vm.length)S.push(["b-ex","Professionals perform each exercise",`<p class="muted" style="margin-bottom:12px">Free videos of every exercise from <i>${esc(L.series)}</i> played by a professional with and without accompaniment.</p>${vm.map(m=>vchips(m,"")).join("")}`]);
-  if(hm.length)S.push(["b-acc","Accompaniment tracks",`<p class="muted" style="margin-bottom:12px">Free play-along tracks for every exercise, on habitsstrings.com.</p><div class="chips">${hm.map(m=>`<a class="btn ghost" target="_blank" rel="noopener" href="${m.hs}">${esc(m.short)} →</a>`).join("")}</div>`]);
+  // One section for the publisher's videos and tracks, one instrument row per book (Chris, 2026-12-06).
+  if(vm.length)S.push(["b-vid","Videos and tracks",`<p class="muted" style="margin-bottom:12px">Free from the publisher. Each instrument page has clinic videos (instrument position, left hand, right hand, tone, shifting, vibrato and more) and a professional playing every exercise with and without accompaniment.</p>${bookBox("","","",vm.map(m=>[m.short,`<div class="chips" style="margin-top:10px">${Object.entries(m.vids).map(([k,v])=>chipA(GIA+v,INST[k]+" videos →",k)).join("")}${m.hs?`<a class="chip" style="text-decoration:none;border-color:currentColor" target="_blank" rel="noopener" href="${esc(m.hs)}">Play-along tracks →</a>`:""}</div>`]),1).html}`]);
+  const more=(id==="beginning"?[["Note reading","theory/v-notes"],["Rhythm reading","theory/v-rhythm"]]:[["Music theory videos","theory/v-theory"]]).concat([["Concert music by level","concert/m-music"],["All printables","printables"]]);
+  if(res.length)S.push(["b-res","Resources",`<div class="grid" ${G2}>${mergeBooks(groupParts(res.filter(x=>!x.lit)),bk).map(x=>x.parts?partsCard(x):x.litBox?x.html:card(x)).join("")}</div>
+  <div class="card" style="margin-top:16px;padding:14px 18px"><h3 style="margin:0 0 8px;font-size:1.05rem">Additional resources</h3><div class="chips">${more.map(([l,h])=>`<a class="chip" style="text-decoration:none" href="#${h}">${esc(l)} →</a>`).join("")}</div></div>`]);
+  const mm=ms.filter(m=>m.mm);
   if(mm.length)S.push(["b-acc","Practice tracks",`<p class="muted" style="margin-bottom:12px">Interactive practice tracks for these books are available with a MakeMusic Cloud subscription.</p><div class="chips">${mm.map(m=>`<a class="btn ghost" target="_blank" rel="noopener" href="${m.mm}">${esc(m.short)} on MakeMusic Cloud (subscription) →</a>`).join("")}</div>`]);
   if(sk.length){const byUnit=id==="advanced";
     S.push(["b-skill",byUnit?"Units":"Teach a skill",byUnit?`<p class="muted" style="margin-bottom:12px">Fundamentals Time is the first half of class, when students learn technical skills and knowledge. Musical Rehearsal, the second half, is for concert music and ensemble skills.</p>${UNITS.filter(u=>sk.some(s=>s.unit===u.id)).map(u=>`<h3 style="margin:18px 0 4px">${esc(u.t)}</h3><p class="muted" style="margin-bottom:10px">${esc(u.d)}${u.id==="concert"?' <a href="#concert">Go to Concert Music →</a>':""}</p><div class="grid" ${G2}>${sk.filter(s=>s.unit===u.id).map(skillCard).join("")}</div>`).join("")}`:`<div class="grid" ${G2}>${sk.map(skillCard).join("")}</div>`]);}
@@ -502,7 +504,7 @@ function levelPage(id,only){
   showCreator(ps?ps.b:bk[0],ps);
   app.querySelectorAll("[data-crb]").forEach(b=>b.addEventListener("click",()=>showCreator(+b.dataset.crb)));
   wireSamples(app);wirePrintCheck(app);
-  app.querySelectorAll("[data-bb]").forEach(b=>b.addEventListener("click",()=>{const box=b.closest("article");box.querySelectorAll("[data-bb]").forEach(x=>x.setAttribute("aria-pressed",x===b));box.querySelectorAll("[data-bp]").forEach(p=>p.hidden=p.dataset.bp!==b.dataset.bb)}));
+  app.querySelectorAll("[data-bb]").forEach(b=>b.addEventListener("click",()=>{const box=b.closest("[data-bbox]");box.querySelectorAll("[data-bb]").forEach(x=>x.setAttribute("aria-pressed",x===b));box.querySelectorAll("[data-bp]").forEach(p=>p.hidden=p.dataset.bp!==b.dataset.bb)}));
   if(ps)setTimeout(()=>document.getElementById("b-create").scrollIntoView(),0);
 }
 // Card titles that replace the file-set name (Chris, 2026-11-27). The title names the book, so the card shows no book tag.
@@ -521,8 +523,8 @@ function groupParts(list){const out=[],g={};
   return out}
 // One card per resource, with a button per book under the title (Chris, 2026-12-06): warm ups, terms, parts and care.
 const chipA=(u,l,i)=>`<a class="chip${i?" t-"+i:""}" style="text-decoration:none;border-color:currentColor" target="_blank" rel="noopener" href="${esc(u)}">${esc(l)}</a>`;
-function bookBox(type,t,d,panels){const one=panels.length===1;
-  return {litBox:1,html:`<article class="card"><span class="type">${esc(type)}</span><h3>${esc(t)}</h3>${one?"":`<div class="tabs" role="group" aria-label="Choose a book" style="margin:10px 0 0">${panels.map(([l],i)=>`<button class="chip" aria-pressed="${!i}" data-bb="${i}">${esc(l)}</button>`).join("")}</div>`}<p class="muted" style="margin-top:10px">${esc(d)}</p>${panels.map(([,h],i)=>`<div data-bp="${i}"${i?" hidden":""}>${h}</div>`).join("")}</article>`}}
+function bookBox(type,t,d,panels,bare){const one=panels.length===1;
+  return {litBox:1,html:`<${bare?"div":"article class=\"card\""} data-bbox>${bare?"":`<span class="type">${esc(type)}</span><h3>${esc(t)}</h3>`}${one?"":`<div class="tabs" role="group" aria-label="Choose a book" style="margin:10px 0 0">${panels.map(([l],i)=>`<button class="chip" aria-pressed="${!i}" data-bb="${i}">${esc(l)}</button>`).join("")}</div>`}${d?`<p class="muted" style="margin-top:10px">${esc(d)}</p>`:""}${panels.map(([,h],i)=>`<div data-bp="${i}"${i?" hidden":""}>${h}</div>`).join("")}</${bare?"div":"article"}>`}}
 const termRows=x=>x.terms.map(([n,tag])=>`${n?`<p style="font-weight:700;margin:10px 0 6px">${esc(n)}</p>`:""}<div class="chips"${n?"":' style="margin-top:10px"'}>${TFILES.map(([l,k])=>chipA(termsUrl(k,tag),l)).join("")}</div>`).join("");
 function mergeBooks(list,bk){
   const repl=(test,box)=>{const i=list.findIndex(test);if(i<0)return;const b=box(list.filter(test));list=list.filter(x=>!test(x));list.splice(i,0,b)};
@@ -819,12 +821,13 @@ const ROUTES={home,teaching,care,concert,"concert-music":concert,videos,theory:v
 const ALIAS={foundations:"beginning","books-1-2":"beginning",advancing:"advanced",assessment:"home"};
 const NAV={teaching:"teaching",concert:"concert","concert-music":"concert","beginning":"beginning",advanced:"advanced",book1:"beginning",book2:"beginning",book3:"advanced",book4:"advanced",videos:"theory",theory:"theory",literacy:"theory",skills:"skills",vibrato:"skills",care:"skills",printables:"printables",about:"about"};
 function route(){
-  let r=(location.hash||"#home").slice(1);
+  let r=(location.hash||"#home").slice(1),sec="";
+  if(r.includes("/"))[r,sec]=r.split("/");
   if(ALIAS[r]){r=ALIAS[r];history.replaceState(null,"","#"+r)}
   if(r.startsWith("v-")||r.startsWith("b-")||r.startsWith("c-")||r.startsWith("m-"))return;
   (ROUTES[r]||home)();
   document.querySelectorAll("nav.main a").forEach(a=>{if(a.getAttribute("href")==="#"+NAV[r])a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  window.scrollTo(0,0);
+  const el=sec&&document.getElementById(sec);if(el)setTimeout(()=>el.scrollIntoView(),0);else window.scrollTo(0,0);
 }
 if(TEACHING.length){const a=document.createElement("a");a.href="#teaching";a.textContent="Teaching in Action";document.querySelector('nav.main a[href="#theory"]').before(a)}
 LEVELS.forEach(L=>{const x=document.querySelector(`nav.main a[href="#${L.id}"]`);if(x)x.textContent=L.nav});
