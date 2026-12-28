@@ -224,7 +224,8 @@ const els = {ens:$('ens'), view:$('view'), sort:$('sort'), q:$('q'), oop:$('oop'
 let LVSEL = new Set();
 const SUPER_LEVELS = ['1','1.5','2','2.5','3','3.5','4','4.5','5','5.5','6'];
 const ORDER = META.levelOrder, LV = META.levelValues, SIX = ['SC','GA','MD','PA','NC','KS','AR'];
-els.view.innerHTML += META.sources.map(s => `<option value="${s.code}">${esc(s.name)} — ${esc(s.label)}</option>`).join('');
+const SRC_AZ = [...META.sources].sort((x,y) => x.name.localeCompare(y.name));
+els.view.innerHTML += SRC_AZ.map(s => `<option value="${s.code}">${esc(s.name)} — ${esc(s.label)}</option>`).join('');
 function levelName(st, c){
   if (SIX.includes(st)) return `Level ${c}`;
   if (st === 'FL' || st === 'TX') return `Grade ${c}`;
@@ -265,7 +266,7 @@ function labHTML(lab){ return `<span class="tip" data-tip="${esc(labelTip(lab))}
 const PAGE = 150;
 let shown = PAGE, current = [];
 
-$('sources').innerHTML = META.sources.map(s => `<li><b>${esc(s.name)}</b> · ${esc(s.label)} · ${s.links.map(([t,u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</li>`).join('');
+$('sources').innerHTML = SRC_AZ.map(s => `<li><b>${esc(s.name)}</b> · ${esc(s.label)} · ${s.links.map(([t,u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</li>`).join('');
 $('foot').innerHTML = esc(META.footer).replace(/[\w.]+@[\w.]+\w/, e => `<a href="mailto:${e}?subject=School%20Orchestra%20Music%20List" target="_blank" rel="noopener">${e}</a>`);
 $('addlink').addEventListener('click', e => { e.preventDefault(); $('addstate').open = true; $('addstate').scrollIntoView({block:'start'}); });
 $('npieces').textContent = P.length.toLocaleString();
