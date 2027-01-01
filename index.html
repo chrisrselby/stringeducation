@@ -267,6 +267,7 @@ const PRINTABLES=[
  {t:"String Warm Ups 2: Cello",type:"Printable",lvl:"Book 2",inst:"cello",url:F+"warm-ups/string-warm-ups-2-cello.pdf",d:"Student part, Grade II."},
  {t:"String Warm Ups 2: Bass",type:"Printable",lvl:"Book 2",inst:"bass",url:F+"warm-ups/string-warm-ups-2-bass.pdf",d:"Student part, Grade II."},
  {t:"Note Reading Exercises, Level 1",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:NR.ex,d:"Print for students or project for the whole class."},
+ {t:"Tonal Literacy for Beginners",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:"#theory",d:"Worksheets for violin, viola, cello and bass: lines and spaces, drawing the clef, writing notes and the open strings."},
  {t:"Beginner Note Flash Cards",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:"#theory",d:"Violin, viola, cello and bass sets, with blank staves for student-made cards."},
  {t:"Rhythm Reading Exercises",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:RR.ex,d:"Count, clap and play: quarter notes, eighth notes and rests in 4/4."},
  {t:"Flash Rhythm Reading Slides",lit:1,type:"Slides",lvl:"Book 1",inst:"all",url:"#theory",d:"Project one rhythm at a time for whole-class reading."},
@@ -381,6 +382,7 @@ function videos(){
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
    <article class="card"><span class="type">Printable</span><h3>Note Reading Exercises, Level 1</h3><p class="muted">Print for students or project for the whole class.</p><a class="go" target="_blank" rel="noopener" href="${NR.ex}">Open file →</a></article>
    <article class="card"><span class="type">Printable</span><h3>Beginner note flash cards</h3><p class="muted">One set for each instrument, with a blank staff page at the end for student-made cards.</p><div class="chips">${NR.cards.map(c=>ch(...c)).join("")}</div></article>
+   <article class="card"><span class="type">Printable</span><h3>Tonal Literacy for Beginners</h3><p class="muted">Two-page worksheets for each instrument: the names of the lines and spaces, how to draw the clef, writing notes, spelling words and the open strings.</p><div class="chips">${[["Violin","treble-clef-violin","violin"],["Viola","alto-clef-viola","viola"],["Cello","bass-clef-cello","cello"],["Bass","bass-clef-bass","bass"]].map(c=>ch(c[0],F+"theory/"+c[1]+"-level-1-worksheet.pdf",c[2])).join("")}</div></article>
    <article class="card"><span class="type">Slides</span><h3>Flash note reading slides</h3><p class="muted">Slide shows for quick note recognition, one string at a time.</p><div class="chips">${NR.slides.map(c=>ch(...c)).join("")}</div></article>
   </div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:20px">
