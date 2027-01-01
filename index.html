@@ -58,6 +58,8 @@ header.top .wrap{align-items:baseline}
 nav.main a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:999px;font-weight:700;font-size:.95rem}
 nav.main a[aria-current="page"]{background:var(--spruce);color:var(--spruce-ink)}
 nav.main a:hover:not([aria-current]){background:var(--bg)}
+/* Narrower windows and tablets: the menu stays beside the logo and wraps to a right-aligned second row, level with "Education.org" (27px below "String") */
+@container (min-width:680px) and (max-width:949.98px){nav.main{flex:1 1 0;min-width:0;justify-content:flex-end;gap:0 4px}nav.main a{padding:2px 8px;line-height:23px;font-size:min(.95rem,calc((100cqi - 32px - 183px - 57px)/29.6))}}
 /* Keep the menu beside the logo down to small laptops, even when the browser's text size is set larger */
 @container (min-width:950px){nav.main a{--room:min(100cqi,1120px);--pad:clamp(6px,calc(6px + (var(--room) - 950px)*.027),12px);padding-inline:var(--pad);font-size:min(.95rem,calc((var(--room) - 32px - 183px - 21px - 12*var(--pad))/45))}}
 main{padding-block:32px 64px}
