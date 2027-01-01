@@ -142,10 +142,10 @@ footer .wrap{padding-block:24px;display:flex;justify-content:space-between;gap:1
 .hero,.page-head,.band{background:var(--b);box-shadow:0 0 0 100vmax var(--b);clip-path:inset(0 -100vmax)}
 .hero,.page-head{--b:var(--band);color:#fff}
 .hero .lead,.page-head .lead,.page-head .intro{color:var(--on-band)}
-.hero{padding-block:56px}.hero h1{line-height:1.1;font-size:clamp(2rem,3.5vw,2.8rem)}
-.hero{position:relative;grid-template-columns:1fr 1.05fr;min-height:440px}
-/* The photo fills the banner from the middle of the page to the right edge of the window */
-.hero-photo{position:absolute;left:calc(50% + 12px);top:0;width:calc(50vw - 12px);height:100%;object-fit:cover}
+.hero{padding-block:36px}.hero h1{line-height:1.15;font-size:clamp(1.75rem,3.05vw,2.3rem)}
+.hero{position:relative;grid-template-columns:53.5% 1fr;min-height:374px}
+/* The photo fills the banner from just past the middle of the page to the right edge of the window */
+.hero-photo{position:absolute;left:56%;top:0;width:calc(50vw - 6%);height:100%;object-fit:cover}
 .hero .search input{border-color:#fff}.hero .search .btn{background:var(--gold);color:var(--on-gold)}
 .page-head{padding-block:36px;margin-bottom:32px}
 .page-head .lead,.page-head .intro{font-size:1.15rem;margin-top:12px;max-width:44em}
@@ -164,8 +164,8 @@ footer .wrap{padding-block:24px;display:flex;justify-content:space-between;gap:1
 .chip.pick{font-size:1.05rem;padding:11px 24px;color:#fff;border-color:transparent;text-decoration:none}
 .pick.t-all{background:#3F4B46}.pick.t-violin{background:#9A3B2A}.pick.t-viola{background:#6B4A8E}.pick.t-cello{background:#1F6A8A}.pick.t-bass{background:#4F6B22}
 footer{border:0;background:var(--band);color:var(--on-band)}footer a{color:#fff}
-@media (max-width:900px){.hero{grid-template-columns:1fr;padding-bottom:0}.hero-photo{position:static;width:100vw;height:auto;margin-left:calc(50% - 50vw);aspect-ratio:16/10}}
-@media (max-width:560px){.hero{padding-top:36px}.page-head{padding-block:28px;margin-bottom:24px}.hero ~ section{padding-block:34px}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-bottom:0}.hero-photo{position:static;width:100vw;height:auto;margin-left:calc(50% - 50vw);aspect-ratio:17/9}}
+@media (max-width:560px){.page-head{padding-block:28px;margin-bottom:24px}.hero ~ section{padding-block:34px}}
 .creator{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .cr-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .cr-controls fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0;display:grid;gap:6px;font-size:.95rem}
@@ -344,7 +344,7 @@ function home(){
       <form class="search" id="hs" role="search"><input id="q" type="search" placeholder="Try “vibrato”, “rhythm” or “cello”" aria-label="Search all resources"><button class="btn">Search</button></form>
     </div>
     <!-- Banner photo: to change it, replace files/home/banner.jpg and update the description. object-position picks the part that stays in view. -->
-    <img class="hero-photo" src="files/home/banner.jpg" width="1600" height="997" style="object-position:22% 50%" alt="A violinist's left hand on the fingerboard as the bow crosses the strings">
+    <img class="hero-photo" src="files/home/banner.jpg" width="1600" height="848" style="object-position:22% 50%" alt="A violinist's left hand on the fingerboard as the bow crosses the strings">
   </div>
   <div id="results" class="results" hidden></div>
   <section aria-labelledby="start"><div class="sec-head"><div><h2 id="start">Where are your students?</h2><p>Pick your students’ level. Each page gathers its videos, practice tracks, resources, skills and rubrics, whichever method you teach from, and you can narrow it to one book.</p></div></div>
