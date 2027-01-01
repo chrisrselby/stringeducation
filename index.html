@@ -50,11 +50,16 @@ header.top .wrap{display:flex;align-items:center;gap:20px;padding-block:12px;fle
 .logo .lockup{height:100px;width:auto}
 @media (max-width:560px){.logo .lockup{height:80px}}
 nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-/* One-row menu: sit the words on the same baseline as "String" in the logo */
-@media (min-width:1095px){nav.main{position:relative;top:-6.7px}}
+/* Menu sits on the same baseline as "String" in the logo: the empty box ends at that baseline (48.2px down the 100px logo) */
+header.top{container-type:inline-size}
+.logo::before{content:"";width:0;height:48.2px;margin-right:-10px}
+header.top .logo{align-items:flex-start}
+header.top .wrap{align-items:baseline}
 nav.main a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:999px;font-weight:700;font-size:.95rem}
 nav.main a[aria-current="page"]{background:var(--spruce);color:var(--spruce-ink)}
 nav.main a:hover:not([aria-current]){background:var(--bg)}
+/* Keep the menu beside the logo down to small laptops, even when the browser's text size is set larger */
+@container (min-width:950px){nav.main a{--room:min(100cqi,1120px);--pad:clamp(6px,calc(6px + (var(--room) - 950px)*.027),12px);padding-inline:var(--pad);font-size:min(.95rem,calc((var(--room) - 32px - 183px - 21px - 12*var(--pad))/45))}}
 main{padding-block:32px 64px}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding-block:24px 40px}
 .hero > *{min-width:0}
