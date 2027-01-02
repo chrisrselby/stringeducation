@@ -268,6 +268,7 @@ const PRINTABLES=[
  {t:"String Warm Ups 2: Bass",type:"Printable",lvl:"Book 2",inst:"bass",url:F+"warm-ups/string-warm-ups-2-bass.pdf",d:"Student part, Grade II."},
  {t:"Beginner Worksheets",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:"#theory",d:"Writing Quarter Notes, and Clefs and Note Names for violin, viola, cello and bass."},
  {t:"Beginner Note Flash Cards",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:"#theory",d:"Violin, viola, cello and bass sets, with blank staves for student-made cards."},
+ {t:"Rhythm Reading Strategies",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:F+"rhythm-reading/rhythm-reading-strategies.pdf",d:"Counting, a sequence from clapping to full bowing, and tips for flash rhythm slides."},
  {t:"Flash Rhythm Reading Slides",lit:1,type:"Slides",lvl:"Book 1",inst:"all",url:"#theory",d:"Project one rhythm at a time for whole-class reading."},
  {t:"Terms Worksheets and Quizzes, Level 1",type:"Printable",lvl:"Book 1",inst:"all",terms:[["Part 1","level-1-part-1"],["Part 2","level-1-part-2"]],d:"A matching worksheet, a fill-in-the-blank worksheet and two 10-question quizzes for each part, all with answer keys."},
  {t:"Terms Worksheets and Quizzes, Level 2",type:"Printable",lvl:"Book 2",inst:"all",terms:[["","level-2"]],d:"A matching worksheet, a fill-in-the-blank worksheet and two 10-question quizzes, all with answer keys. Includes a few review terms from Level 1."},
@@ -385,7 +386,7 @@ function videos(){
   <h2 id="v-rhythm" style="margin-top:40px">Rhythm reading</h2>
   <p class="muted" style="margin:8px 0 16px;max-width:44em">Flash slides for counting and reading rhythms, with a sequence that builds from clapping to full bowing.</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
-   <article class="card"><span class="type">Slides</span><h3>Flash rhythm reading slides</h3><p class="muted">Slide shows for whole-class rhythm reading.</p><div class="chips">${RR.slides.map(c=>ch(...c)).join("")}</div><details class="strat"><summary class="chip">Strategies</summary><p style="margin-top:10px">Use the same steps as the note reading slides: set a comfortable tempo, flash each slide, hide it while students say or play it, and shorten the time on screen from four beats down to one.</p></details></article>
+   <article class="card"><span class="type">Slides</span><h3>Flash rhythm reading slides</h3><p class="muted">Slide shows for whole-class rhythm reading.</p><div class="chips">${RR.slides.map(c=>ch(...c)).join("")}</div><div class="chips" style="margin-top:10px">${ch("Strategies",F+"rhythm-reading/rhythm-reading-strategies.pdf")}</div></article>
   </div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:20px">
    <div class="callout"><h3>As easy as 1, 2, 3</h3>${ol(["The teacher counts a full measure of steady beats with the metronome (1, 2, 3, 4).","Students count a full measure of steady beats with the metronome.","Students perform the rhythm while they keep counting the steady beat with the metronome."])}</div>
