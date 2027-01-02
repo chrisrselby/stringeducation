@@ -251,8 +251,7 @@ const BOOKS=[
 const VIDEO_COUNT=BOOKS.reduce((n,b)=>n+b.units.reduce((m,u)=>m+u[2].length,0),0);
 // Note reading material (moved from the old Reading Notes page). Files live in this site under files/.
 const F="files/";
-const NR={ex:F+"note-reading/note-reading-exercises-level-1.pdf",
- cards:[["Violin",F+"note-reading/note-flash-cards-violin.pdf","violin"],["Viola",F+"note-reading/note-flash-cards-viola.pdf","viola"],["Cello",F+"note-reading/note-flash-cards-cello.pdf","cello"],["Bass",F+"note-reading/note-flash-cards-bass.pdf","bass"]],
+const NR={cards:[["Violin",F+"note-reading/note-flash-cards-violin.pdf","violin"],["Viola",F+"note-reading/note-flash-cards-viola.pdf","viola"],["Cello",F+"note-reading/note-flash-cards-cello.pdf","cello"],["Bass",F+"note-reading/note-flash-cards-bass.pdf","bass"]],
  slides:[["Open strings",F+"note-reading/note-reading-slides-open-strings.pdf"],["D string",F+"note-reading/note-reading-slides-d-string.pdf"],["A string",F+"note-reading/note-reading-slides-a-string.pdf"],["G string",F+"note-reading/note-reading-slides-g-string.pdf"]]};
 // Rhythm reading material (moved from the old Teaching Rhythm page). Files live in this site under files/.
 const RR={ex:F+"rhythm-reading/rhythm-reading-exercises.pdf",slides:[["Quarter notes and rests in 4/4",F+"rhythm-reading/flash-rhythm-slides-quarter-notes-4-4.pdf"],["Eighth notes, quarter notes and rests in 4/4",F+"rhythm-reading/flash-rhythm-slides-eighth-notes-4-4.pdf"]]};
@@ -267,7 +266,6 @@ const PRINTABLES=[
  {t:"String Warm Ups 2: Viola",type:"Printable",lvl:"Book 2",inst:"viola",url:F+"warm-ups/string-warm-ups-2-viola.pdf",d:"Student part, Grade II."},
  {t:"String Warm Ups 2: Cello",type:"Printable",lvl:"Book 2",inst:"cello",url:F+"warm-ups/string-warm-ups-2-cello.pdf",d:"Student part, Grade II."},
  {t:"String Warm Ups 2: Bass",type:"Printable",lvl:"Book 2",inst:"bass",url:F+"warm-ups/string-warm-ups-2-bass.pdf",d:"Student part, Grade II."},
- {t:"Note Reading Exercises, Level 1",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:NR.ex,d:"Print for students or project for the whole class."},
  {t:"Beginner Worksheets",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:"#theory",d:"Writing Quarter Notes, and Clefs and Note Names for violin, viola, cello and bass."},
  {t:"Beginner Note Flash Cards",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:"#theory",d:"Violin, viola, cello and bass sets, with blank staves for student-made cards."},
  {t:"Rhythm Reading Exercises",lit:1,type:"Printable",lvl:"Book 1",inst:"all",url:RR.ex,d:"Count, clap and play: quarter notes, eighth notes and rests in 4/4."},
@@ -382,7 +380,6 @@ function videos(){
   <p class="muted" style="margin:8px 0 16px;max-width:44em">Exercises, flash cards and flash slides to print for students or project for the whole class.</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
    <article class="card"><span class="type">Printable</span><h3>Beginner Worksheets</h3><p class="muted">Two-page worksheets to print front and back. <b>Writing Quarter Notes</b> covers lines, spaces and stems. <b>Clefs and Note Names</b> has the names of the lines and spaces, how to draw the clef, writing notes and the open strings, with pages for violin, viola, cello and bass.</p><div class="chips">${ch("Writing Quarter Notes",F+"theory/writing-quarter-notes-level-1-worksheet.pdf")}${ch("Clefs and Note Names",F+"theory/clefs-and-note-names-level-1-worksheet.pdf")}</div></article>
-   <article class="card"><span class="type">Printable</span><h3>Note Reading Exercises, Level 1</h3><p class="muted">Print for students or project for the whole class.</p><a class="go" target="_blank" rel="noopener" href="${NR.ex}">Open file →</a></article>
    <article class="card"><span class="type">Printable</span><h3>Beginner note flash cards</h3><p class="muted">One set for each instrument, with a blank staff page at the end for student-made cards.</p><div class="chips">${NR.cards.map(c=>ch(...c)).join("")}</div><details class="strat"><summary class="chip">Strategies</summary>${ol(["Print the blank staff page at the end of the set. Students draw a quarter note on the front and write its name on the back, with string and finger number if you like.","Print the cards double-sided so the note names are on the back. Students cut them out and practice while you work with another section."])}</details></article>
    <article class="card"><span class="type">Slides</span><h3>Flash note reading slides</h3><p class="muted">Slide shows for quick note recognition, one string at a time.</p><div class="chips">${NR.slides.map(c=>ch(...c)).join("")}</div><details class="strat"><summary class="chip">Strategies</summary>${ol(["Set a metronome to a comfortable tempo.","Use the arrow keys to flash each slide.","Hide the notes while students name them.","Start by showing each note for four beats, then three, two and one as students improve. Raise the tempo for an extra challenge."])}</details></article>
   </div>
@@ -547,7 +544,7 @@ const PART_TITLES={"String Warm Ups 1":{t:"Grade 1 Bowing, Intonation and Scale 
  "String Warm Ups 2":{t:"Grade 2 Bowing, Intonation and Scale Warm Ups for Book 2",d:"Full score and student parts for violin, viola, cello and bass."}};
 // Reading printables (lit:1) live on Literacy & Creativity; level pages show one card that points there (Chris, 2026-11-27).
 function litBox(list){const i=list.findIndex(x=>x.lit);if(i<0)return list;
-  const box={litBox:1,html:`<article class="card"><span class="type">Printables and slides</span><h3>Note and Rhythm Reading</h3><p class="muted">Note reading exercises, note flash cards, rhythm reading exercises and flash rhythm slides, all on the Literacy &amp; Creativity page.</p><a class="go" href="#theory">Go to Literacy &amp; Creativity →</a></article>`};
+  const box={litBox:1,html:`<article class="card"><span class="type">Printables and slides</span><h3>Note and Rhythm Reading</h3><p class="muted">Beginner note reading worksheets, note flash cards, rhythm reading exercises and flash rhythm slides, all on the Literacy &amp; Creativity page.</p><a class="go" href="#theory">Go to Literacy &amp; Creativity →</a></article>`};
   const out=list.filter(x=>!x.lit);out.splice(i,0,box);return out}
 // Items titled "Name: Part" (e.g. "String Warm Ups 1: Violin") become one card with a button per part.
 function groupParts(list){const out=[],g={};
